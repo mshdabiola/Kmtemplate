@@ -1,5 +1,5 @@
 [versions]
-acraMail = "5.13.1"
+acraMail = "5.14.2"
 androidGradlePlugin = "9.0.0-rc02"
 androidTools = "31.13.2"
 androidxActivity = "1.12.2"
