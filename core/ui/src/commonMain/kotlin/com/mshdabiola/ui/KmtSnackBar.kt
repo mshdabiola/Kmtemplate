@@ -51,18 +51,21 @@ fun KmtSnackerBar(
             actionColor = SnackbarDefaults.actionColor,
             actionContentColor = SnackbarDefaults.actionContentColor,
         )
+
         Type.Error -> SnackbarColors(
             containerColor = MaterialTheme.colorScheme.errorContainer,
             contentColor = MaterialTheme.colorScheme.onErrorContainer,
             actionColor = MaterialTheme.colorScheme.error,
             actionContentColor = MaterialTheme.colorScheme.onError,
         )
+
         Type.Success -> SnackbarColors(
             containerColor = extendedColorScheme.success.colorContainer,
             contentColor = extendedColorScheme.success.onColorContainer,
             actionColor = extendedColorScheme.success.color,
             actionContentColor = extendedColorScheme.success.onColor,
         )
+
         Type.Warning -> SnackbarColors(
             containerColor = extendedColorScheme.warning.colorContainer,
             contentColor = extendedColorScheme.warning.onColorContainer,

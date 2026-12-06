@@ -123,12 +123,15 @@ abstract class CheckBadgingTask : DefaultTask() {
                 goldenLine == generatedLine -> {
                     // Lines are same, do nothing for a concise diff.
                 }
+
                 goldenLine != null && generatedLine == null -> {
                     diffOutput.appendLine("- $goldenLine") // Line removed
                 }
+
                 goldenLine == null && generatedLine != null -> {
                     diffOutput.appendLine("+ $generatedLine") // Line added
                 }
+
                 else -> { // Both are non-null and different
                     diffOutput.appendLine("- $goldenLine")
                     diffOutput.appendLine("+ $generatedLine")

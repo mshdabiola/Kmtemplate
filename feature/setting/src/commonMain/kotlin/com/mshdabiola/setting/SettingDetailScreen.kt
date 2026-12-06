@@ -141,6 +141,7 @@ internal fun SettingDetailScreen(
                         openUrl = openUrl,
                     )
                 }
+
                 SettingNav.Update -> {
                     UpdateScreen(
                         modifier = Modifier.fillMaxSize(),
