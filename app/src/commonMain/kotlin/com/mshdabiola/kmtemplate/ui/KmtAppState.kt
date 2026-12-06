@@ -72,6 +72,7 @@ fun rememberKmtAppState(
     ) {
         when {
             windowSizeClass.isWidthExpanded -> Expand(navController, snackbarHostState, coroutineScope)
+
             windowSizeClass.isWidthMedium -> Medium(
                 navController,
                 snackbarHostState,

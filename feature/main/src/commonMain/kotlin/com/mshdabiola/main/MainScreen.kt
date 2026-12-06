@@ -113,12 +113,14 @@ internal fun MainScreen(
                     // If KmtLoading is complex, it might need its own internal tags.
                 }
             }
+
             is MainState.Empty -> {
                 EmptyState(
                     modifier = Modifier.padding(paddingValues),
                     // Pass padding if EmptyState should be inside Scaffold's content area
                 )
             }
+
             is MainState.Success -> {
                 LazyColumn(
                     modifier = Modifier
