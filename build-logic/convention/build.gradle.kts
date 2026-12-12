@@ -76,7 +76,7 @@ dependencies {
     compileOnly(libs.spotless.gradlePlugin)
     compileOnly(libs.jlleitschuh.gradlePlugin)
     compileOnly(libs.detekt.gradlePlugin)
-
+    implementation(libs.truth)
 
 
 
