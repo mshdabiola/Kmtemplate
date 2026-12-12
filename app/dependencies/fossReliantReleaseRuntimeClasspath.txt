@@ -1,6 +1,6 @@
-androidx.activity:activity-compose:1.12.2
-androidx.activity:activity-ktx:1.12.2
-androidx.activity:activity:1.12.2
+androidx.activity:activity-compose:1.13.0
+androidx.activity:activity-ktx:1.13.0
+androidx.activity:activity:1.13.0
 androidx.annotation:annotation-experimental:1.5.1
 androidx.annotation:annotation-jvm:1.9.1
 androidx.annotation:annotation:1.9.1
@@ -60,10 +60,10 @@ androidx.compose.ui:ui-util-android:1.10.0
 androidx.compose.ui:ui-util:1.10.0
 androidx.compose.ui:ui:1.10.0
 androidx.concurrent:concurrent-futures:1.1.0
-androidx.core:core-ktx:1.17.0
+androidx.core:core-ktx:1.18.0
 androidx.core:core-splashscreen:1.2.0
 androidx.core:core-viewtree:1.0.0
-androidx.core:core:1.17.0
+androidx.core:core:1.18.0
 androidx.cursoradapter:cursoradapter:1.0.0
 androidx.customview:customview-poolingcontainer:1.0.0
 androidx.customview:customview:1.0.0
@@ -116,10 +116,10 @@ androidx.navigation3:navigation3-runtime-android:1.1.0-alpha01
 androidx.navigation3:navigation3-runtime:1.1.0-alpha01
 androidx.navigation3:navigation3-ui-android:1.1.0-alpha01
 androidx.navigation3:navigation3-ui:1.1.0-alpha01
-androidx.navigationevent:navigationevent-android:1.0.1
-androidx.navigationevent:navigationevent-compose-android:1.0.1
-androidx.navigationevent:navigationevent-compose:1.0.1
-androidx.navigationevent:navigationevent:1.0.1
+androidx.navigationevent:navigationevent-android:1.0.0
+androidx.navigationevent:navigationevent-compose-android:1.0.0
+androidx.navigationevent:navigationevent-compose:1.0.0
+androidx.navigationevent:navigationevent:1.0.0
 androidx.print:print:1.0.0
 androidx.profileinstaller:profileinstaller:1.4.1
 androidx.resourceinspection:resourceinspection-annotation:1.0.1

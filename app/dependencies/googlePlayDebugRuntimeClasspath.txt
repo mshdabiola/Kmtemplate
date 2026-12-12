@@ -1,6 +1,6 @@
-androidx.activity:activity-compose:1.12.2
-androidx.activity:activity-ktx:1.12.2
-androidx.activity:activity:1.12.2
+androidx.activity:activity-compose:1.13.0
+androidx.activity:activity-ktx:1.13.0
+androidx.activity:activity:1.13.0
 androidx.annotation:annotation-experimental:1.5.1
 androidx.annotation:annotation-jvm:1.9.1
 androidx.annotation:annotation:1.9.1
@@ -71,10 +71,10 @@ androidx.concurrent:concurrent-futures:1.1.0
 androidx.constraintlayout:constraintlayout-core:1.0.4
 androidx.constraintlayout:constraintlayout:2.1.4
 androidx.coordinatorlayout:coordinatorlayout:1.0.0
-androidx.core:core-ktx:1.17.0
+androidx.core:core-ktx:1.18.0
 androidx.core:core-splashscreen:1.2.0
 androidx.core:core-viewtree:1.0.0
-androidx.core:core:1.17.0
+androidx.core:core:1.18.0
 androidx.credentials:credentials-play-services-auth:1.2.0-rc01
 androidx.credentials:credentials:1.2.0-rc01
 androidx.cursoradapter:cursoradapter:1.0.0
@@ -136,10 +136,10 @@ androidx.navigation3:navigation3-runtime-android:1.1.0-alpha01
 androidx.navigation3:navigation3-runtime:1.1.0-alpha01
 androidx.navigation3:navigation3-ui-android:1.1.0-alpha01
 androidx.navigation3:navigation3-ui:1.1.0-alpha01
-androidx.navigationevent:navigationevent-android:1.0.1
-androidx.navigationevent:navigationevent-compose-android:1.0.1
-androidx.navigationevent:navigationevent-compose:1.0.1
-androidx.navigationevent:navigationevent:1.0.1
+androidx.navigationevent:navigationevent-android:1.0.0
+androidx.navigationevent:navigationevent-compose-android:1.0.0
+androidx.navigationevent:navigationevent-compose:1.0.0
+androidx.navigationevent:navigationevent:1.0.0
 androidx.print:print:1.0.0
 androidx.privacysandbox.ads:ads-adservices-java:1.1.0-beta11
 androidx.privacysandbox.ads:ads-adservices:1.1.0-beta11
