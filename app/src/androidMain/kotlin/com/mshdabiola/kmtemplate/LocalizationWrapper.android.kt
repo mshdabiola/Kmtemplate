@@ -18,9 +18,9 @@ package com.mshdabiola.kmtemplate
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ProvidedValue
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.platform.LocalResources
 import java.util.Locale
-import androidx.compose.ui.platform.LocalLocale
 
 actual object LocalAppLocale {
     private var default: Locale? = null
