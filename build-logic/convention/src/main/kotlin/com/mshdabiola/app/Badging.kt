@@ -15,34 +15,34 @@
  */
 package com.mshdabiola.app
 //
-//import com.android.SdkConstants
-//import com.android.build.api.artifact.SingleArtifact
-//import com.android.build.api.variant.ApplicationAndroidComponentsExtension
-//import com.android.build.gradle.BaseExtension
-//import org.gradle.api.DefaultTask
-//import org.gradle.api.Project
-//import org.gradle.api.file.DirectoryProperty
-//import org.gradle.api.file.RegularFileProperty
-//import org.gradle.api.provider.Property
-//import org.gradle.api.tasks.CacheableTask
-//import org.gradle.api.tasks.Input
-//import org.gradle.api.tasks.InputFile
-//import org.gradle.api.tasks.OutputDirectory
-//import org.gradle.api.tasks.OutputFile
-//import org.gradle.api.tasks.PathSensitive
-//import org.gradle.api.tasks.PathSensitivity
-//import org.gradle.api.tasks.TaskAction
-//import org.gradle.kotlin.dsl.register
-//import org.gradle.language.base.plugins.LifecycleBasePlugin
-//import org.gradle.process.ExecOperations
-//import org.gradle.work.DisableCachingByDefault
-//import java.io.File
-//import java.util.Locale
-//import javax.inject.Inject
-//import kotlin.math.max
+// import com.android.SdkConstants
+// import com.android.build.api.artifact.SingleArtifact
+// import com.android.build.api.variant.ApplicationAndroidComponentsExtension
+// import com.android.build.gradle.BaseExtension
+// import org.gradle.api.DefaultTask
+// import org.gradle.api.Project
+// import org.gradle.api.file.DirectoryProperty
+// import org.gradle.api.file.RegularFileProperty
+// import org.gradle.api.provider.Property
+// import org.gradle.api.tasks.CacheableTask
+// import org.gradle.api.tasks.Input
+// import org.gradle.api.tasks.InputFile
+// import org.gradle.api.tasks.OutputDirectory
+// import org.gradle.api.tasks.OutputFile
+// import org.gradle.api.tasks.PathSensitive
+// import org.gradle.api.tasks.PathSensitivity
+// import org.gradle.api.tasks.TaskAction
+// import org.gradle.kotlin.dsl.register
+// import org.gradle.language.base.plugins.LifecycleBasePlugin
+// import org.gradle.process.ExecOperations
+// import org.gradle.work.DisableCachingByDefault
+// import java.io.File
+// import java.util.Locale
+// import javax.inject.Inject
+// import kotlin.math.max
 //
-//@CacheableTask
-//abstract class GenerateBadgingTask : DefaultTask() {
+// @CacheableTask
+// abstract class GenerateBadgingTask : DefaultTask() {
 //
 //    @get:OutputFile
 //    abstract val badging: RegularFileProperty
@@ -70,10 +70,10 @@ package com.mshdabiola.app
 //            standardOutput = badging.asFile.get().outputStream()
 //        }
 //    }
-//}
+// }
 //
-//@DisableCachingByDefault(because = "Updates golden badging file in project directory")
-//abstract class UpdateBadgingTask : DefaultTask() {
+// @DisableCachingByDefault(because = "Updates golden badging file in project directory")
+// abstract class UpdateBadgingTask : DefaultTask() {
 //
 //    @get:PathSensitive(PathSensitivity.NONE)
 //    @get:InputFile
@@ -89,10 +89,10 @@ package com.mshdabiola.app
 //            overwrite = true,
 //        )
 //    }
-//}
+// }
 //
-//@CacheableTask
-//abstract class CheckBadgingTask : DefaultTask() {
+// @CacheableTask
+// abstract class CheckBadgingTask : DefaultTask() {
 //
 //    @get:OutputDirectory
 //    abstract val output: DirectoryProperty
@@ -157,12 +157,12 @@ package com.mshdabiola.app
 //
 //        throw AssertionError(diffOutput.toString())
 //    }
-//}
+// }
 //
-//fun Project.configureBadgingTasks(
+// fun Project.configureBadgingTasks(
 //    baseExtension: BaseExtension,
 //    componentsExtension: ApplicationAndroidComponentsExtension,
-//) {
+// ) {
 //    // Registers a callback to be called, when a new variant is configured
 //    componentsExtension.onVariants { variant ->
 //        // Registers a new task to verify the app bundle.
@@ -217,12 +217,12 @@ package com.mshdabiola.app
 //            mustRunAfter(updateBadging)
 //        }
 //    }
-//}
+// }
 
 import com.android.SdkConstants
 import com.android.build.api.artifact.SingleArtifact
-import com.android.build.api.variant.ApplicationAndroidComponentsExtension
 import com.android.build.api.dsl.ApplicationExtension
+import com.android.build.api.variant.ApplicationAndroidComponentsExtension
 import com.google.common.truth.Truth.assertWithMessage
 import org.gradle.api.DefaultTask
 import org.gradle.api.Project
