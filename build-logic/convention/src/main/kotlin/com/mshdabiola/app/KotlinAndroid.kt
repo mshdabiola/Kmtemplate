@@ -60,6 +60,7 @@ internal fun Project.configureKotlinAndroid(
 ) {
     commonExtension.apply {
         compileSdk = 37
+        compileSdkMinor=1
 
         defaultConfig.minSdk = 26
 
