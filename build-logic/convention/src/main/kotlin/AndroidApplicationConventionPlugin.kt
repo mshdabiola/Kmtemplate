@@ -43,7 +43,7 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             extensions.configure<ApplicationExtension> {
                 configureKotlinAndroid(this)
                 defaultConfig.targetSdk = 37
-                compileSdkMinor=1
+                compileSdkMinor = 1
 
                 testOptions.animationsDisabled = true
             }

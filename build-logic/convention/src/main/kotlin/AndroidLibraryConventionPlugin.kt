@@ -54,7 +54,6 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 configureKotlinAndroid(this)
                 defaultConfig.targetSdk = 37
 
-
                 configureFlavors(this)
 
                 // The resource prefix is derived from the module name,
