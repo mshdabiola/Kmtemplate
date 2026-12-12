@@ -49,7 +49,8 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             }
             extensions.configure<ApplicationAndroidComponentsExtension> {
                 configurePrintApksTask(this)
-                configureBadgingTasks(extensions.getByType<BaseExtension>(), this)
+                configureBadgingTasks(
+                    extensions.getByType<ApplicationExtension>(), this)
             }
             extensions.configure<KotlinMultiplatformExtension> {
                 jvmToolchain(21)

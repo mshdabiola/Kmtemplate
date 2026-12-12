@@ -62,6 +62,7 @@ slf4jSimple = "2.0.20"
 spotless = "7.2.1"
 sqlite = "2.6.2"
 turbine = "1.2.1"
+truth = "1.4.5"
 ui = "1.13.0"
 uiTextGoogleFonts = "1.13.0"
 uiToolingPreview = "1.13.0"
@@ -176,6 +177,7 @@ slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4jSimple" 
 spotless-gradlePlugin = { group = "com.diffplug.spotless", name = "spotless-plugin-gradle", version.ref = "spotless" }
 sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.ref = "sqlite" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "ui" }
 ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "uiToolingPreview" }
 zoomable = { module = "net.engawapg.lib:zoomable", version.ref = "zoomable" }
