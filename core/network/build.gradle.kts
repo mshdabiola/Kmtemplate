@@ -15,7 +15,7 @@
  */
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
-    id("mshdabiola.android.library")
+    id("mshdabiola.kotlin.multiplatform.library")
     alias(libs.plugins.kotlin.serialization)
 }
 

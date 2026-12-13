@@ -19,12 +19,12 @@ import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
-class AndroidFeatureConventionPlugin : Plugin<Project> {
+class KotlinMultiPlatformFeatureConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             pluginManager.apply {
-                apply("mshdabiola.android.library")
-                apply("mshdabiola.android.library.compose")
+                apply("mshdabiola.kotlin.multiplatform.library")
+                apply("mshdabiola.kotlin.multiplatform.library.compose")
                 apply("org.jetbrains.kotlin.plugin.serialization")
             }
 

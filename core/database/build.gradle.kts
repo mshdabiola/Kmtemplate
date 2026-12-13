@@ -34,7 +34,7 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
  */
 
 plugins {
-    id("mshdabiola.android.library")
+    id("mshdabiola.kotlin.multiplatform.library")
 //    id("mshdabiola.android.room")
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)

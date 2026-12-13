@@ -15,12 +15,12 @@
  */
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
-    id("mshdabiola.android.library")
-    id("mshdabiola.android.library.compose")
+    id("mshdabiola.kotlin.multiplatform.library")
+    id("mshdabiola.kotlin.multiplatform.library.compose")
 }
 
 android {
-    namespace = "com.mshdabiola.analytics"
+    namespace = "com.kotlin.multiplatform.analytics"
 }
 
 dependencies {
