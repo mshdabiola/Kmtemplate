@@ -174,7 +174,7 @@ jobs:
         run: ./gradlew createReleaseDistributable
 
       - name: Run Conveyor
-        uses: hydraulic-software/conveyor/actions/build@v21.0
+        uses: hydraulic-software/conveyor/actions/build@v22.4
         env:
           TOKEN: ${{ secrets.TOKEN }}
         with:
