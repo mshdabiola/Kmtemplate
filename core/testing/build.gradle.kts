@@ -19,8 +19,8 @@ import org.jetbrains.compose.ExperimentalComposeLibrary
  *abiola 2024
  */
 plugins {
-    id("mshdabiola.android.library")
-    id("mshdabiola.android.library.compose")
+    id("mshdabiola.kotlin.multiplatform.library")
+    id("mshdabiola.kotlin.multiplatform.library.compose")
 }
 
 android {
