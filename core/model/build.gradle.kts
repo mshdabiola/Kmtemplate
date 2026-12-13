@@ -13,11 +13,65 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-@Suppress("DSL_SCOPE_VIOLATION")
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
-    id("mshdabiola.kotlin.multiplatform.library")
+    alias(libs.plugins.kotlinMultiplatform)
+
+    alias(libs.plugins.android.kotlin.multiplatform.library)
+
 }
 
-android {
-    namespace = "com.mshdabiola.model"
+kotlin {
+
+
+
+    jvm()
+
+    js {
+        browser()
+        binaries.executable()
+    }
+
+    wasmJs {
+        browser()
+        binaries.executable()
+    }
+
+    android {
+        namespace = "com.mshdabiola.model"
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 1
+            }
+        }
+        minSdk = 24
+
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_11
+        }
+        androidResources {
+            enable = true
+        }
+        withHostTest {
+            isIncludeAndroidResources = true
+        }
+        withDeviceTestBuilder {
+            sourceSetTreeName = "test"
+        }.configure {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+    }
+
+    sourceSets {
+        androidMain.dependencies {
+
+        }
+        commonMain.dependencies {
+         }
+        commonTest.dependencies {
+        }
+        jsMain.dependencies {
+        }
+    }
 }

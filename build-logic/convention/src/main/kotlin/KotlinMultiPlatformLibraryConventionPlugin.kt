@@ -35,6 +35,7 @@ class KotlinMultiPlatformLibraryConventionPlugin : Plugin<Project> {
             with(pluginManager) {
                 apply("kotlin-multiplatform")
                 apply("com.android.library")
+//                apply("com.android.kotlin.multiplatform.library")
                 apply("mshdabiola.android.lint")
                 apply("org.jetbrains.kotlin.plugin.power-assert")
                 apply("mshdabiola.spotless")

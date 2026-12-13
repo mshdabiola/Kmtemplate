@@ -77,6 +77,7 @@ dependencies {
     compileOnly(libs.jlleitschuh.gradlePlugin)
     compileOnly(libs.detekt.gradlePlugin)
     implementation(libs.truth)
+    compileOnly(libs.android.kotlin.multiplatform.library.gradlePlugin)
 
 
 
