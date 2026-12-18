@@ -66,7 +66,7 @@ truth = "1.4.5"
 ui = "1.13.0"
 uiTextGoogleFonts = "1.13.0"
 uiToolingPreview = "1.13.0"
-zoomable = "2.16.0"
+zoomable = "2.17.0"
 
 versionCode = "29"
 versionName = "1.2.20"
