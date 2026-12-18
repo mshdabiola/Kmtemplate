@@ -428,12 +428,12 @@ org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0
 org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.11.0
 org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0
 org.jetbrains.kotlinx:kotlinx-coroutines-slf4j:1.11.0
-org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.8.0-0.6.x-compat
-org.jetbrains.kotlinx:kotlinx-datetime:0.8.0-0.6.x-compat
-org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.1
-org.jetbrains.kotlinx:kotlinx-io-bytestring:0.9.1
-org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.1
-org.jetbrains.kotlinx:kotlinx-io-core:0.9.1
+org.jetbrains.kotlinx:kotlinx-datetime-jvm:0.7.1
+org.jetbrains.kotlinx:kotlinx-datetime:0.7.1
+org.jetbrains.kotlinx:kotlinx-io-bytestring-jvm:0.9.3
+org.jetbrains.kotlinx:kotlinx-io-bytestring:0.9.3
+org.jetbrains.kotlinx:kotlinx-io-core-jvm:0.9.3
+org.jetbrains.kotlinx:kotlinx-io-core:0.9.3
 org.jetbrains.kotlinx:kotlinx-serialization-bom:1.11.0
 org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.11.0
 org.jetbrains.kotlinx:kotlinx-serialization-core:1.11.0
@@ -444,4 +444,4 @@ org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0
 org.jetbrains:annotations:26.1.0
 org.jspecify:jspecify:1.0.0
 org.reactivestreams:reactive-streams:1.0.3
-org.slf4j:slf4j-api:2.0.19
+org.slf4j:slf4j-api:2.0.20
