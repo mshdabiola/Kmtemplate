@@ -64,7 +64,7 @@ sqlite = "2.7.1"
 turbine = "1.2.1"
 truth = "1.4.5"
 ui = "1.13.0"
-uiTextGoogleFonts = "1.13.0"
+uiTextGoogleFonts = "1.13.1"
 uiToolingPreview = "1.13.0"
 zoomable = "2.16.0"
 
