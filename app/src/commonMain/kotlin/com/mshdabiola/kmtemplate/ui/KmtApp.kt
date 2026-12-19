@@ -103,9 +103,11 @@ fun KmtApp(
                 viewModel.log("$info")
                 releaseInfo = info
             }
+
             is ReleaseInfo.Error -> {
                 viewModel.log("$info")
             }
+
             is ReleaseInfo.UpToDate -> {
                 viewModel.log("$info")
             }
@@ -210,6 +212,7 @@ private fun shouldDisableDynamicTheming(uiState: MainActivityUiState): Boolean =
 fun shouldUseDarkTheme(uiState: MainActivityUiState): Boolean =
     when (uiState) {
         MainActivityUiState.Loading -> isSystemInDarkTheme()
+
         is MainActivityUiState.Success ->
             when (uiState.userSettings.darkThemeConfig) {
                 DarkThemeConfig.FOLLOW_SYSTEM -> isSystemInDarkTheme()
@@ -222,6 +225,7 @@ fun shouldUseDarkTheme(uiState: MainActivityUiState): Boolean =
 fun shouldShowGradientBackground(uiState: MainActivityUiState): Boolean =
     when (uiState) {
         MainActivityUiState.Loading -> false
+
         is MainActivityUiState.Success ->
             uiState.userSettings.shouldShowGradientBackground
     }
@@ -230,6 +234,7 @@ fun shouldShowGradientBackground(uiState: MainActivityUiState): Boolean =
 fun getLanguage(uiState: MainActivityUiState): String =
     when (uiState) {
         MainActivityUiState.Loading -> "en"
+
         is MainActivityUiState.Success ->
             uiState.userSettings.language
     }

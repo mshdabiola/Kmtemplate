@@ -86,6 +86,7 @@ fun EntryProviderScope<NavKey>.settingScreen(
                         onDownloadClick = { windowRepository.openUrl(releaseInfo.asset) },
                     )
                 }
+
                 is ReleaseInfo.UpToDate -> {
                     LaunchedEffect(releaseInfo) {
                         viewModel.hideUpdateDialog()
@@ -100,6 +101,7 @@ fun EntryProviderScope<NavKey>.settingScreen(
                         )
                     }
                 }
+
                 is ReleaseInfo.Error -> {
                     when (releaseInfo.exception) {
                         is AssetNotFoundException -> {
@@ -116,6 +118,7 @@ fun EntryProviderScope<NavKey>.settingScreen(
                                 )
                             }
                         }
+
                         is PreReleaseNotAllowedException -> {
                             LaunchedEffect(releaseInfo) {
                                 viewModel.hideUpdateDialog()
@@ -130,6 +133,7 @@ fun EntryProviderScope<NavKey>.settingScreen(
                                 )
                             }
                         }
+
                         is DeviceNotSupportedException -> {
                             LaunchedEffect(releaseInfo) {
                                 viewModel.hideUpdateDialog()
@@ -144,6 +148,7 @@ fun EntryProviderScope<NavKey>.settingScreen(
                                 )
                             }
                         }
+
                         is NoUpdateAvailableException -> {
                             LaunchedEffect(releaseInfo) {
                                 viewModel.hideUpdateDialog()
@@ -158,6 +163,7 @@ fun EntryProviderScope<NavKey>.settingScreen(
                                 )
                             }
                         }
+
                         is InvalidVersionFormatException -> {
                             LaunchedEffect(releaseInfo) {
                                 viewModel.hideUpdateDialog()
@@ -172,6 +178,7 @@ fun EntryProviderScope<NavKey>.settingScreen(
                                 )
                             }
                         }
+
                         else -> {
                             LaunchedEffect(releaseInfo) {
                                 viewModel.hideUpdateDialog()
