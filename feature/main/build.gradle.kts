@@ -19,10 +19,11 @@ plugins {
     id("mshdabiola.kotlin.multiplatform.feature")
 }
 
-android {
-    namespace = "com.mshdabiola.main"
-}
 kotlin {
+
+    android {
+        namespace = "com.mshdabiola.main"
+    }
     sourceSets {
          commonMain.dependencies {
                 api(compose.components.resources)

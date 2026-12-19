@@ -19,15 +19,16 @@ plugins {
     id("mshdabiola.kotlin.multiplatform.library.compose")
 }
 
-android {
-    namespace = "com.kotlin.multiplatform.analytics"
-}
-
 dependencies {
-    googlePlayImplementation(platform(libs.firebase.bom))
-    googlePlayImplementation(libs.firebase.analytics)
+//    googlePlayImplementation(platform(libs.firebase.bom))
+//    googlePlayImplementation(libs.firebase.analytics)
 }
 kotlin {
+
+    android {
+        namespace = "com.kotlin.multiplatform.analytics"
+    }
+
     sourceSets {
         commonMain.dependencies {
                 implementation(compose.runtime)

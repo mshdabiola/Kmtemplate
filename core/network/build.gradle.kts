@@ -19,19 +19,20 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-android {
-    namespace = "com.mshdabiola.network"
-    defaultConfig {
-        consumerProguardFiles("consumer-proguard-rules.pro")
-    }
-    packaging {
-        resources {
-            excludes += "/META-INF/{AL2.0,LGPL2.1}"
-        }
-    }
-}
 
 kotlin {
+
+    android {
+        namespace = "com.mshdabiola.network"
+//        defaultConfig {
+//            consumerProguardFiles("consumer-proguard-rules.pro")
+//        }
+//        packaging {
+//            resources {
+//                excludes += "/META-INF/{AL2.0,LGPL2.1}"
+//            }
+//        }
+    }
     sourceSets {
         commonMain.dependencies {
                 implementation(libs.ktor.client.content.negotiation)

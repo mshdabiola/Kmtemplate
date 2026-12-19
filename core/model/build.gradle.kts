@@ -22,6 +22,18 @@ plugins {
 
 }
 
+/**
+ * Retrieves the [android][com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget] extension.
+ */
+//val org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension.`android`: com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget get() =
+//    (this as org.gradle.api.plugins.ExtensionAware).extensions.getByName("android") as com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+
+/**
+ * Configures the [android][com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget] extension.
+ */
+//fun org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension.`android`(configure: Action<com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget>): Unit =
+//    (this as org.gradle.api.plugins.ExtensionAware).extensions.configure("android", configure)
+
 kotlin {
 
 

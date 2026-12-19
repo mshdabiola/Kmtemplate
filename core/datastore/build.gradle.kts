@@ -38,12 +38,13 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-android {
-    namespace = "com.mshdabiola.datastore"
-    //proguard here
-}
 
 kotlin {
+
+    android {
+        namespace = "com.mshdabiola.datastore"
+        //proguard here
+    }
     applyDefaultHierarchyTemplate {
         common {
             group("nonJs") {

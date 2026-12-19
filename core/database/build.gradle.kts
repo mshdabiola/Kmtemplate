@@ -44,9 +44,6 @@ plugins {
 
 
 }
-android {
-    namespace = "com.mshdabiola.database"
-}
 room {
     schemaDirectory("$projectDir/schemas")
 }
@@ -61,6 +58,10 @@ dependencies {
 
 }
 kotlin {
+
+    android {
+        namespace = "com.mshdabiola.database"
+    }
     applyDefaultHierarchyTemplate {
         common {
             group("nonJs") {
