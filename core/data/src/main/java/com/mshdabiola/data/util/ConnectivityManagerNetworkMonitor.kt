@@ -73,7 +73,6 @@ class ConnectivityManagerNetworkMonitor constructor(
     private fun ConnectivityManager?.isCurrentlyConnected() =
         when (this) {
             null -> false
-
             else -> activeNetworkInfo?.isConnected ?: false
         }
 }
