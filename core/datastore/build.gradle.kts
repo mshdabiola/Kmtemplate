@@ -34,16 +34,17 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
  */
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
-    id("mshdabiola.android.library")
+    id("mshdabiola.kotlin.multiplatform.library")
     alias(libs.plugins.kotlin.serialization)
 }
 
-android {
-    namespace = "com.mshdabiola.datastore"
-    //proguard here
-}
 
 kotlin {
+
+    android {
+        namespace = "com.mshdabiola.datastore"
+        //proguard here
+    }
     applyDefaultHierarchyTemplate {
         common {
             group("nonJs") {

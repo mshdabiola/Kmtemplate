@@ -15,7 +15,6 @@
  */
 @file:OptIn(ExperimentalKotlinGradlePluginApi::class)
 
-import org.jetbrains.compose.ExperimentalComposeLibrary
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 /*
@@ -23,24 +22,25 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
  */
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
-    id("mshdabiola.android.library")
-    id("mshdabiola.android.library.compose")
+    id("mshdabiola.kotlin.multiplatform.library")
+    id("mshdabiola.kotlin.multiplatform.library.compose")
 }
 
-android {
-    defaultConfig {
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-    namespace = "com.mshdabiola.ui"
 
-}
 
-dependencies {
-  androidTestImplementation(projects.core.testing)
-
-}
+//dependencies {
+//  androidTestImplementation(projects.core.testing)
+//
+//}
 
 kotlin {
+    android {
+//        defaultConfig {
+//            testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+//        }
+        namespace = "com.mshdabiola.ui"
+
+    }
     applyDefaultHierarchyTemplate {
         common {
             group("nonJs") {

@@ -13,11 +13,77 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-@Suppress("DSL_SCOPE_VIOLATION")
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
-    id("mshdabiola.android.library")
+    alias(libs.plugins.kotlinMultiplatform)
+
+    alias(libs.plugins.android.kotlin.multiplatform.library)
+
 }
 
-android {
-    namespace = "com.mshdabiola.model"
+/**
+ * Retrieves the [android][com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget] extension.
+ */
+//val org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension.`android`: com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget get() =
+//    (this as org.gradle.api.plugins.ExtensionAware).extensions.getByName("android") as com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+
+/**
+ * Configures the [android][com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget] extension.
+ */
+//fun org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension.`android`(configure: Action<com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget>): Unit =
+//    (this as org.gradle.api.plugins.ExtensionAware).extensions.configure("android", configure)
+
+kotlin {
+
+
+
+    jvm()
+
+    js {
+        browser()
+        binaries.executable()
+    }
+
+    wasmJs {
+        browser()
+        binaries.executable()
+    }
+
+    android {
+        namespace = "com.mshdabiola.model"
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 1
+            }
+        }
+        minSdk = 24
+
+        compilerOptions {
+            jvmTarget = JvmTarget.JVM_11
+        }
+        androidResources {
+            enable = true
+        }
+        withHostTest {
+            isIncludeAndroidResources = true
+        }
+        withDeviceTestBuilder {
+            sourceSetTreeName = "test"
+        }.configure {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
+    }
+
+    sourceSets {
+        androidMain.dependencies {
+
+        }
+        commonMain.dependencies {
+         }
+        commonTest.dependencies {
+        }
+        jsMain.dependencies {
+        }
+    }
 }

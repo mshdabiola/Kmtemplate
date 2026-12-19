@@ -16,13 +16,14 @@
 
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
-    id("mshdabiola.android.feature")
+    id("mshdabiola.kotlin.multiplatform.feature")
 }
 
-android {
-    namespace = "com.mshdabiola.detail"
-}
 kotlin {
+
+    android {
+        namespace = "com.mshdabiola.detail"
+    }
     sourceSets {
         commonMain.dependencies {
             implementation(libs.components.resources)

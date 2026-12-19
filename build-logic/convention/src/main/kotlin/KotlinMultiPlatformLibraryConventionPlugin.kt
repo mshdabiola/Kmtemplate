@@ -14,9 +14,6 @@
  * limitations under the License.
  */
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
-import com.android.build.gradle.LibraryExtension
-import com.mshdabiola.app.configureFlavors
-import com.mshdabiola.app.configureKotlinAndroid
 import com.mshdabiola.app.configureKotlinMultiplatform
 import com.mshdabiola.app.configurePrintApksTask
 import com.mshdabiola.app.disableUnnecessaryAndroidTests
@@ -28,13 +25,14 @@ import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.powerassert.gradle.PowerAssertGradleExtension
 
-class AndroidLibraryConventionPlugin : Plugin<Project> {
+class KotlinMultiPlatformLibraryConventionPlugin : Plugin<Project> {
     @OptIn(ExperimentalKotlinGradlePluginApi::class)
     override fun apply(target: Project) {
         with(target) {
             with(pluginManager) {
                 apply("kotlin-multiplatform")
-                apply("com.android.library")
+//                apply("com.android.library")
+                apply("com.android.kotlin.multiplatform.library")
                 apply("mshdabiola.android.lint")
                 apply("org.jetbrains.kotlin.plugin.power-assert")
                 apply("mshdabiola.spotless")
@@ -50,22 +48,22 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                     ),
                 )
             }
-            extensions.configure<LibraryExtension> {
-                configureKotlinAndroid(this)
-                defaultConfig.targetSdk = 37
-
-                configureFlavors(this)
-
-                // The resource prefix is derived from the module name,
-                // so resources inside ":core:module1" must be prefixed with "core_module1_"
-                resourcePrefix =
-                    path.split("""\W""".toRegex()).drop(1).distinct().joinToString(separator = "_")
-                        .lowercase() + "_"
-            }
-            extensions.configure<LibraryAndroidComponentsExtension> {
-                configurePrintApksTask(this)
-                disableUnnecessaryAndroidTests(target)
-            }
+//            extensions.configure<LibraryExtension> {
+//                configureKotlinAndroid(this)
+//                defaultConfig.targetSdk = 37
+//
+//                configureFlavors(this)
+//
+//                // The resource prefix is derived from the module name,
+//                // so resources inside ":core:module1" must be prefixed with "core_module1_"
+//                resourcePrefix =
+//                    path.split("""\W""".toRegex()).drop(1).distinct().joinToString(separator = "_")
+//                        .lowercase() + "_"
+//            }
+//            extensions.configure<LibraryAndroidComponentsExtension> {
+//                configurePrintApksTask(this)
+//                disableUnnecessaryAndroidTests(target)
+//            }
 
             extensions.configure<KotlinMultiplatformExtension> {
                 configureKotlinMultiplatform(this)

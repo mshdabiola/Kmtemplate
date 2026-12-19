@@ -13,33 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
-
-import org.gradle.kotlin.dsl.implementation
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 
 /*
  *abiola 2024
  */
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
-    id("mshdabiola.android.library")
-    id("mshdabiola.android.library.compose")
+    id("mshdabiola.kotlin.multiplatform.library")
+    id("mshdabiola.kotlin.multiplatform.library.compose")
 
 }
-
-android {
-    defaultConfig {
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-    namespace = "com.mshdabiola.designsystem"
-}
-
-dependencies {
-
-    debugApi(compose.uiTooling)
-}
+//
+//dependencies {
+//
+//    debugApi(compose.uiTooling)
+//}
 kotlin {
+
+    android {
+        namespace = "com.mshdabiola.designsystem"
+    }
+
     applyDefaultHierarchyTemplate {
         common {
             group("nonJs") {
@@ -76,13 +70,13 @@ kotlin {
                 api(libs.coil.kt.compose)
                 api(libs.coil.kt.svg)
                 api(libs.coil.kt.network)
-                implementation(libs.components.resources)
+//                implementation(libs.components.resources)
 
             }
 
         androidMain.dependencies {
 
-                implementation(libs.androidx.ui.text.google.fonts)
+//                implementation(libs.androidx.ui.text.google.fonts)
 
             }
 
