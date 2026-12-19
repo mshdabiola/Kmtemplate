@@ -72,10 +72,10 @@ androidx.concurrent:concurrent-futures:1.1.0
 androidx.constraintlayout:constraintlayout-core:1.1.1
 androidx.constraintlayout:constraintlayout:2.2.1
 androidx.coordinatorlayout:coordinatorlayout:1.0.0
-androidx.core:core-ktx:1.19.0
+androidx.core:core-ktx:1.20.0
 androidx.core:core-splashscreen:1.2.0
 androidx.core:core-viewtree:1.0.0
-androidx.core:core:1.19.0
+androidx.core:core:1.20.0
 androidx.credentials:credentials-play-services-auth:1.2.0-rc01
 androidx.credentials:credentials:1.2.0-rc01
 androidx.cursoradapter:cursoradapter:1.0.0
