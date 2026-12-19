@@ -23,12 +23,12 @@ plugins {
     id("mshdabiola.kotlin.multiplatform.library.compose")
 }
 
-android {
-    namespace = "com.mshdabiola.testing"
-}
 
 kotlin {
 
+    android {
+        namespace = "com.mshdabiola.testing"
+    }
     sourceSets {
         @OptIn(ExperimentalComposeLibrary::class)
         commonMain.dependencies {

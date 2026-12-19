@@ -37,11 +37,12 @@ plugins {
     id("mshdabiola.kotlin.multiplatform.library")
 }
 
-android {
-    namespace = "com.mshdabiola.data"
-}
 
 kotlin {
+
+    android {
+        namespace = "com.mshdabiola.data"
+    }
     applyDefaultHierarchyTemplate {
         common {
             group("nonJs") {
