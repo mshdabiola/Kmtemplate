@@ -13,77 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    alias(libs.plugins.kotlinMultiplatform)
-
-    alias(libs.plugins.android.kotlin.multiplatform.library)
-
+    id("mshdabiola.kotlin.multiplatform.library")
 }
-
-/**
- * Retrieves the [android][com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget] extension.
- */
-//val org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension.`android`: com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget get() =
-//    (this as org.gradle.api.plugins.ExtensionAware).extensions.getByName("android") as com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
-
-/**
- * Configures the [android][com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget] extension.
- */
-//fun org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension.`android`(configure: Action<com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget>): Unit =
-//    (this as org.gradle.api.plugins.ExtensionAware).extensions.configure("android", configure)
 
 kotlin {
 
-
-
-    jvm()
-
-    js {
-        browser()
-        binaries.executable()
-    }
-
-    wasmJs {
-        browser()
-        binaries.executable()
-    }
-
     android {
         namespace = "com.mshdabiola.model"
-        compileSdk {
-            version = release(37) {
-                minorApiLevel = 1
-            }
-        }
-        minSdk = 24
+// build.gradle.kts
 
-        compilerOptions {
-            jvmTarget = JvmTarget.JVM_11
-        }
-        androidResources {
-            enable = true
-        }
-        withHostTest {
-            isIncludeAndroidResources = true
-        }
-        withDeviceTestBuilder {
-            sourceSetTreeName = "test"
-        }.configure {
-            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        }
     }
 
-    sourceSets {
-        androidMain.dependencies {
-
-        }
-        commonMain.dependencies {
-         }
-        commonTest.dependencies {
-        }
-        jsMain.dependencies {
-        }
-    }
 }

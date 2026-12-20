@@ -13,45 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import com.mshdabiola.app.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.api.tasks.testing.AbstractTestTask
-import org.gradle.kotlin.dsl.dependencies
-import org.gradle.kotlin.dsl.withType
+import org.gradle.kotlin.dsl.configure
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 class KotlinMultiPlatformLibraryComposeConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-//            pluginManager.apply("com.android.library")
+            pluginManager.apply("com.android.kotlin.multiplatform.library")
             pluginManager.apply("org.jetbrains.compose")
             pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
 //            pluginManager.apply("com.android.compose.screenshot")
 
-//            extensions.configure<LibraryExtension> {
-//                configureAndroidCompose(this)
-//
-//                experimentalProperties["android.experimental.enableScreenshotTest"] = true
-//            }
+            extensions.configure<KotlinMultiplatformExtension> {
 
-            tasks.withType<AbstractTestTask>().configureEach {
-                this.failOnNoDiscoveredTests.set(false)
             }
-
-//            dependencies {
-//                add("screenshotTestImplementation", project(":core:designsystem"))
-//                add("screenshotTestImplementation", project(":core:ui"))
-//                add(
-//                    "screenshotTestImplementation",
-//                    libs.findLibrary("screenshot-validation-api").get(),
-//                )
-//                add(
-//                    "screenshotTestImplementation",
-//                    libs.findLibrary("androidx.compose.ui.tooling").get(),
-//                )
-//                add("screenshotTestImplementation", project(":core:model"))
-//                add("screenshotTestImplementation", project(":core:testing"))
-//            }
         }
     }
 }
