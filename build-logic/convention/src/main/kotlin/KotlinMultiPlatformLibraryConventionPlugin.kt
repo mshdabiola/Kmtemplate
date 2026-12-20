@@ -75,6 +75,9 @@ class KotlinMultiPlatformLibraryConventionPlugin : Plugin<Project> {
 //                    }
                 }
             }
+            extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {
+                configurePrintApksTask(this)
+            }
         }
     }
 }
