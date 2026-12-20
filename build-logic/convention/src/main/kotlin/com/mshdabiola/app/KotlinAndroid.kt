@@ -30,7 +30,6 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
-@OptIn(ExperimentalKotlinGradlePluginApi::class)
 internal fun Project.configureKotlinMultiplatform(
     kotlinMultiplatformExtension: KotlinMultiplatformExtension,
 ) {
@@ -49,25 +48,18 @@ internal fun Project.configureKotlinMultiplatform(
             compilerOptions {
                 this.jvmTarget.set(JvmTarget.JVM_11)
             }
-            androidResources {
-                enable = true
-            }
-            withHostTest {
-                isIncludeAndroidResources = true
-            }
-            withDeviceTestBuilder {
-                sourceSetTreeName = "test"
-            }.configure {
-                instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-            }
-        }
-//        androidTarget {
-//            compilations.all {
-//                compilerOptions.configure {
-//                    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
-//                }
+//            androidResources {
+//                enable = true
 //            }
-//        }
+//            withHostTest {
+//                isIncludeAndroidResources = true
+//            }
+//            withDeviceTestBuilder {
+//                sourceSetTreeName = "test"
+//            }.configure {
+//                instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+//            }
+        }
         jvm()
 
         @OptIn(ExperimentalWasmDsl::class)

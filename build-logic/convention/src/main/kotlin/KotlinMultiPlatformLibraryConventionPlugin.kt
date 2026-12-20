@@ -13,14 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import com.android.build.api.variant.LibraryAndroidComponentsExtension
+import com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension
 import com.mshdabiola.app.configureKotlinMultiplatform
 import com.mshdabiola.app.configurePrintApksTask
-import com.mshdabiola.app.disableUnnecessaryAndroidTests
 import com.mshdabiola.app.libs
+import org.gradle.api.Action
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.powerassert.gradle.PowerAssertGradleExtension
@@ -31,7 +32,6 @@ class KotlinMultiPlatformLibraryConventionPlugin : Plugin<Project> {
         with(target) {
             with(pluginManager) {
                 apply("kotlin-multiplatform")
-//                apply("com.android.library")
                 apply("com.android.kotlin.multiplatform.library")
                 apply("mshdabiola.android.lint")
                 apply("org.jetbrains.kotlin.plugin.power-assert")
@@ -48,22 +48,9 @@ class KotlinMultiPlatformLibraryConventionPlugin : Plugin<Project> {
                     ),
                 )
             }
-//            extensions.configure<LibraryExtension> {
-//                configureKotlinAndroid(this)
-//                defaultConfig.targetSdk = 37
-//
-//                configureFlavors(this)
-//
-//                // The resource prefix is derived from the module name,
-//                // so resources inside ":core:module1" must be prefixed with "core_module1_"
-//                resourcePrefix =
-//                    path.split("""\W""".toRegex()).drop(1).distinct().joinToString(separator = "_")
-//                        .lowercase() + "_"
-//            }
-//            extensions.configure<LibraryAndroidComponentsExtension> {
-//                configurePrintApksTask(this)
-//                disableUnnecessaryAndroidTests(target)
-//            }
+//            val kotlinMultiplatformAndroidComponentsExtension=
+//                extensions.getByName("androidComponents") as KotlinMultiplatformAndroidComponentsExtension
+//            configurePrintApksTask(kotlinMultiplatformAndroidComponentsExtension)
 
             extensions.configure<KotlinMultiplatformExtension> {
                 configureKotlinMultiplatform(this)
@@ -82,10 +69,10 @@ class KotlinMultiPlatformLibraryConventionPlugin : Plugin<Project> {
                         implementation(libs.findLibrary("slf4j.simple").get())
                     }
 
-                    jvmTest.dependencies {
-                        implementation(kotlin("test"))
-                        implementation(libs.findLibrary("kotlinx.coroutines.test").get())
-                    }
+//                    jvmTest.dependencies {
+//                        implementation(kotlin("test"))
+//                        implementation(libs.findLibrary("kotlinx.coroutines.test").get())
+//                    }
                 }
             }
         }
