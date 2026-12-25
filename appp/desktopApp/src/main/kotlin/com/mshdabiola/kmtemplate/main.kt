@@ -10,6 +10,8 @@ import co.touchlab.kermit.loggerConfigInit
 import co.touchlab.kermit.platformLogWriter
 import com.bugsnag.Bugsnag
 import com.mshdabiola.kmtemplate.di.appModule
+import com.mshdabiola.model.AnalyticsEvent
+import com.mshdabiola.model.AnalyticsHelper
 import com.mshdabiola.model.CustomLogWriter
 import com.mshdabiola.model.Platform
 import org.koin.core.context.GlobalContext.startKoin
@@ -28,6 +30,13 @@ fun main() {
         )
     val applicationModule = module {
         single { getPlatform() } bind Platform::class
+        single {
+            object : AnalyticsHelper {
+                override fun logEvent(event: AnalyticsEvent) {
+                    println("Logging event: $event")
+                }
+            }
+        } bind AnalyticsHelper::class
     }
 
     startKoin {

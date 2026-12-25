@@ -49,7 +49,6 @@ dependencies {
     googlePlayImplementation(libs.firebase.message)
     googlePlayImplementation(libs.firebase.auth)
 
-
     implementation(libs.acra.mail)
 
     screenshotTestImplementation(libs.screenshot.validation.api)

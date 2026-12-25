@@ -7,6 +7,8 @@ import co.touchlab.kermit.Severity
 import co.touchlab.kermit.loggerConfigInit
 import co.touchlab.kermit.platformLogWriter
 import com.mshdabiola.kmtemplate.di.appModule
+import com.mshdabiola.model.AnalyticsEvent
+import com.mshdabiola.model.AnalyticsHelper
 import com.mshdabiola.model.Platform
 import org.koin.core.context.GlobalContext.startKoin
 import org.koin.dsl.bind
@@ -26,6 +28,12 @@ fun main() {
         single {
             logger
         }
+        single {
+            object : AnalyticsHelper {
+                override fun logEvent(event: AnalyticsEvent) {
+                }
+            }
+        } bind AnalyticsHelper::class
     }
 
     startKoin {
