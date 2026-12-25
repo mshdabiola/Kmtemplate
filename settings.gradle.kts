@@ -33,7 +33,8 @@ include(":core:network")
 include(":core:data")
 include(":core:testing")
 include(":core:ui")
-include(":core:analytics")
+//include(":core:analytics")
+
 include(":core:datastore")
 
 include(":benchmarks")

@@ -87,7 +87,7 @@ kotlin {
             implementation(projects.core.data)
             implementation(projects.core.ui)
             implementation(projects.core.model)
-            implementation(projects.core.analytics)
+//            implementation(projects.core.analytics)
             implementation(libs.androidx.nav3.ui)
             implementation(libs.ui.tooling.preview)
             implementation(libs.lifecycle.viewmodel.navigation3)

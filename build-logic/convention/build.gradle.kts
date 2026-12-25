@@ -120,8 +120,8 @@ gradlePlugin {
             implementationClass = "KotlinMultiPlatformLibraryFlavorsConventionPlugin"
         }
         register("androidLibrary") {
-            id = "mshdabiola.kotlin.multiplatform.library"
-            implementationClass = "KotlinMultiPlatformLibraryConventionPlugin"
+            id = "mshdabiola.android.library"
+            implementationClass = "AndroidLibraryConventionPlugin"
         }
 
         register("kotlinMultiplatformLibrary") {

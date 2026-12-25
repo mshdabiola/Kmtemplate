@@ -33,7 +33,7 @@ class KotlinMultiPlatformFeatureConventionPlugin : Plugin<Project> {
                     commonMain.dependencies {
                         implementation(project(":core:data"))
                         implementation(project(":core:ui"))
-                        implementation(project(":core:analytics"))
+//                        implementation(project(":core:analytics"))
                         implementation(project(":core:model"))
                         implementation(project(":core:designsystem"))
                         implementation(libs.findLibrary("kotlinx.serialization.json").get())
