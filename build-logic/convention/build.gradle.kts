@@ -88,9 +88,9 @@ dependencies {
 gradlePlugin {
     plugins {
 
-        register("kotlinMultiplatformApplicationCompose") {
-            id = "mshdabiola.kotlin.multiplatform.application.compose"
-            implementationClass = "KotlinMultiPlatformApplicationComposeConventionPlugin"
+        register("AndroidApplicationCompose") {
+            id = "mshdabiola.android.application.compose"
+            implementationClass = "AndroidApplicationComposeConventionPlugin"
         }
         register("androidApplicationFlavor") {
             id = "mshdabiola.android.application.flavor"
@@ -101,9 +101,9 @@ gradlePlugin {
             implementationClass = "AndroidApplicationFirebaseConventionPlugin"
         }
 
-        register("kotlinMultiplatformApplication") {
-            id = "mshdabiola.kotlin.multiplatform.application"
-            implementationClass = "KotlinMultiPlatformApplicationConventionPlugin"
+        register("AndroidApplication") {
+            id = "mshdabiola.android.application"
+            implementationClass = "AndroidApplicationConventionPlugin"
         }
 
 
@@ -111,10 +111,15 @@ gradlePlugin {
             id = "mshdabiola.kotlin.multiplatform.library.compose"
             implementationClass = "KotlinMultiPlatformLibraryComposeConventionPlugin"
         }
-        register("androidLibraryFlavor") {
+        register("kotlinMultiplatformLibraryFlavor") {
             id = "mshdabiola.android.library.flavor"
-            implementationClass = "AndroidLibraryFlavorsConventionPlugin"
+            implementationClass = "KotlinMultiPlatformLibraryFlavorsConventionPlugin"
         }
+        register("androidLibrary") {
+            id = "mshdabiola.kotlin.multiplatform.library"
+            implementationClass = "KotlinMultiPlatformLibraryConventionPlugin"
+        }
+
         register("kotlinMultiplatformLibrary") {
             id = "mshdabiola.kotlin.multiplatform.library"
             implementationClass = "KotlinMultiPlatformLibraryConventionPlugin"

@@ -16,8 +16,8 @@
 import com.mshdabiola.app.BuildType
 
 plugins {
-    id("mshdabiola.kotlin.multiplatform.application")
-    id("mshdabiola.kotlin.multiplatform.application.compose")
+    id("mshdabiola.android.application")
+    id("mshdabiola.android.application.compose")
     id("mshdabiola.android.application.flavor")
     alias(libs.plugins.jetbrainsCompose)
     alias(libs.plugins.conveyor)
