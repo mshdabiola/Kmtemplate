@@ -21,6 +21,9 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             implementation(project(":appp:shared"))
+            implementation(libs.koin.core)
+            implementation(libs.kermit)
+            implementation(projects.core.model)
 
             implementation(libs.ui)
         }

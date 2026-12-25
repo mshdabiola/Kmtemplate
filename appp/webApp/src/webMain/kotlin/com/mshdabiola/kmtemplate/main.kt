@@ -1,11 +1,38 @@
 package com.mshdabiola.kmtemplate
 
-import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.compose.ui.window.ComposeViewport
 
-@OptIn(ExperimentalComposeUiApi::class)
+import co.touchlab.kermit.DefaultFormatter
+import co.touchlab.kermit.Logger
+import co.touchlab.kermit.Severity
+import co.touchlab.kermit.loggerConfigInit
+import co.touchlab.kermit.platformLogWriter
+import com.mshdabiola.kmtemplate.di.appModule
+import com.mshdabiola.model.Platform
+import org.koin.core.context.GlobalContext.startKoin
+import org.koin.dsl.bind
+import org.koin.dsl.module
+
+
 fun main() {
-    ComposeViewport {
-        App()
+    val logger =
+        Logger(
+            loggerConfigInit(
+                minSeverity = Severity.Error,
+                logWriters = arrayOf(platformLogWriter(DefaultFormatter)),
+            ),
+        )
+    val applicationModule = module {
+        single { Platform.Web } bind Platform::class
+        single {
+            logger
+        }
     }
+
+    startKoin {
+        modules(
+            appModule,
+            applicationModule,
+        )
+    }
+    app()
 }

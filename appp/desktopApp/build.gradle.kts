@@ -4,25 +4,43 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.jetbrainsCompose)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.conveyor)
+
 }
+
+group = "com.mshdabiola.kmtemplate"
+version = libs.versions.desktopCode.get()
 
 dependencies {
     implementation(project(":appp:shared"))
-
+    implementation(libs.koin.core)
+    implementation(libs.kermit)
+    implementation(projects.core.model)
+    implementation(libs.bugsnag)
+    implementation(libs.kermit.koin)
     implementation(libs.ui)
     implementation(libs.kotlinx.coroutines.swing)
     implementation(libs.ui.tooling.preview)
-
+    testImplementation(projects.core.testing)
 }
-
 compose.desktop {
     application {
-        mainClass = "com.mshdabiola.kmtemplate.MainKt"
+        mainClass = "com.mshdabiola.kmtemplate.MainAppKt"
 
-        nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "com.mshdabiola.kmtemplate"
-            packageVersion = "1.0.0"
+
+        buildTypes.release.proguard {
+            configurationFiles.from(project.file("compose-desktop.pro"))
+            obfuscate.set(true)
+            version.set("7.4.2")
         }
+
     }
+
+
 }
+
+
+//
+//configurations.configureEach {
+//    exclude("androidx.window.core", "window-core")
+//}
