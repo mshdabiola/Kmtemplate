@@ -38,6 +38,11 @@ include(":core:datastore")
 
 include(":benchmarks")
 include(":app")
+include(":appp:androidApp")
+include(":appp:desktopApp")
+include(":appp:shared")
+include(":appp:webApp")
+
 
 include(":feature:main")
 include(":feature:detail")
