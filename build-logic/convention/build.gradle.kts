@@ -105,6 +105,10 @@ gradlePlugin {
             id = "mshdabiola.android.application"
             implementationClass = "AndroidApplicationConventionPlugin"
         }
+        register("AndroidApplication2") {
+            id = "mshdabiola.android.application2"
+            implementationClass = "AndroidApplicationConventionPlugin2"
+        }
 
 
         register("kotlinMultiplatformLibraryCompose") {

@@ -48,9 +48,6 @@ class KotlinMultiPlatformLibraryConventionPlugin : Plugin<Project> {
                     ),
                 )
             }
-//            val kotlinMultiplatformAndroidComponentsExtension=
-//                extensions.getByName("androidComponents") as KotlinMultiplatformAndroidComponentsExtension
-//            configurePrintApksTask(kotlinMultiplatformAndroidComponentsExtension)
 
             extensions.configure<KotlinMultiplatformExtension> {
                 configureKotlinMultiplatform(this)
@@ -69,10 +66,10 @@ class KotlinMultiPlatformLibraryConventionPlugin : Plugin<Project> {
                         implementation(libs.findLibrary("slf4j.simple").get())
                     }
 
-//                    jvmTest.dependencies {
-//                        implementation(kotlin("test"))
-//                        implementation(libs.findLibrary("kotlinx.coroutines.test").get())
-//                    }
+                    jvmTest.dependencies {
+                        implementation(kotlin("test"))
+                        implementation(libs.findLibrary("kotlinx.coroutines.test").get())
+                    }
                 }
             }
             extensions.configure<KotlinMultiplatformAndroidComponentsExtension> {
