@@ -44,8 +44,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.window.core.layout.WindowSizeClass
-import com.mshdabiola.analytics.AnalyticsHelper
-import com.mshdabiola.analytics.LocalAnalyticsHelper
 import com.mshdabiola.designsystem.component.KmtBackground
 import com.mshdabiola.designsystem.component.KmtGradientBackground
 import com.mshdabiola.designsystem.theme.GradientColors
@@ -55,11 +53,13 @@ import com.mshdabiola.kmtemplate.LocalAppLocale
 import com.mshdabiola.kmtemplate.MainActivityUiState
 import com.mshdabiola.kmtemplate.MainAppViewModel
 import com.mshdabiola.kmtemplate.navigation.KmtNavHost
+import com.mshdabiola.model.AnalyticsHelper
 import com.mshdabiola.model.BuildConfig
 import com.mshdabiola.model.DarkThemeConfig
 import com.mshdabiola.model.ReleaseInfo
 import com.mshdabiola.setting.navigation.getWindowRepository
 import com.mshdabiola.ui.KmtSnackerBar
+import com.mshdabiola.ui.LocalAnalyticsHelper
 import com.mshdabiola.ui.LocalSharedTransitionScope
 import com.mshdabiola.ui.ReleaseUpdateDialog
 import com.mshdabiola.ui.semanticsCommon
