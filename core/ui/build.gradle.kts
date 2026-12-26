@@ -15,7 +15,9 @@
  */
 @file:OptIn(ExperimentalKotlinGradlePluginApi::class)
 
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinJvmCompilation
 
 /*
  *abiola 2024
@@ -44,12 +46,16 @@ kotlin {
     applyDefaultHierarchyTemplate {
         common {
             group("nonJs") {
-                withAndroidTarget()
-                // withIos()
                 withJvm()
+                // Preferred on newer AGP/KGP withAndroid() extension; if unresolved, use the workaround below:
+                withCompilations { compilation ->
+                    compilation is KotlinJvmCompilation ||
+                        compilation.target is KotlinMultiplatformAndroidLibraryTarget
+                }
             }
         }
     }
+
     sourceSets {
          commonMain.dependencies {
                 implementation(projects.core.designsystem)

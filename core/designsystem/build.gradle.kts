@@ -1,3 +1,6 @@
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinJvmCompilation
+
 /*
  * Designed and developed by 2024 mshdabiola (lawal abiola)
  *
@@ -32,14 +35,20 @@ kotlin {
 
     android {
         namespace = "com.mshdabiola.designsystem"
+        androidResources {
+                enable = true
+            }
     }
 
     applyDefaultHierarchyTemplate {
         common {
             group("nonJs") {
-                withAndroidTarget()
-                // withIos()
                 withJvm()
+                // Preferred on newer AGP/KGP withAndroid() extension; if unresolved, use the workaround below:
+                withCompilations { compilation ->
+                    compilation is KotlinJvmCompilation ||
+                        compilation.target is KotlinMultiplatformAndroidLibraryTarget
+                }
             }
         }
     }
@@ -76,7 +85,7 @@ kotlin {
 
         androidMain.dependencies {
 
-//                implementation(libs.androidx.ui.text.google.fonts)
+            implementation(libs.androidx.ui.text.google.fonts)
 
             }
 
