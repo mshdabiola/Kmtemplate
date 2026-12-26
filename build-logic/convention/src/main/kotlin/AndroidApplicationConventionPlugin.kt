@@ -22,15 +22,11 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.getByType
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
-import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             with(pluginManager) {
-                apply("kotlin-multiplatform")
                 apply("com.android.application")
                 apply("mshdabiola.kover")
                 apply("mshdabiola.android.lint")
@@ -51,32 +47,6 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
                     extensions.getByType<ApplicationExtension>(),
                     this,
                 )
-            }
-            extensions.configure<KotlinMultiplatformExtension> {
-                jvmToolchain(21)
-
-                androidTarget()
-                // jvm("desktop")
-                jvm()
-                @OptIn(ExperimentalWasmDsl::class)
-                wasmJs {
-                    outputModuleName.set("composeApp")
-                    browser {
-                        val rootDirPath = project.rootDir.path
-                        val projectDirPath = project.projectDir.path
-                        commonWebpackConfig {
-                            outputFileName = "composeApp.js"
-                            devServer = (devServer ?: KotlinWebpackConfig.DevServer()).apply {
-                                static = (static ?: mutableListOf()).apply {
-                                    // Serve sources to debug inside browser
-                                    add(rootDirPath)
-                                    add(projectDirPath)
-                                }
-                            }
-                        }
-                    }
-                    binaries.executable()
-                }
             }
         }
     }

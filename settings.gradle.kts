@@ -33,17 +33,13 @@ include(":core:network")
 include(":core:data")
 include(":core:testing")
 include(":core:ui")
-//include(":core:analytics")
-
 include(":core:datastore")
 
 include(":benchmarks")
-include(":app")
-include(":appp:androidApp")
-include(":appp:desktopApp")
-include(":appp:shared")
-include(":appp:webApp")
-
+include(":app:androidApp")
+include(":app:desktopApp")
+include(":app:shared")
+include(":app:webApp")
 
 include(":feature:main")
 include(":feature:detail")
