@@ -25,7 +25,6 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 class KotlinMultiPlatformLibraryFlavorsConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
-
             extensions.configure<KotlinMultiplatformExtension> {
                 val target = extensions.getByType<KotlinMultiplatformAndroidLibraryTarget>()
 
@@ -40,8 +39,6 @@ class KotlinMultiPlatformLibraryFlavorsConventionPlugin : Plugin<Project> {
                     }
                 }
             }
-
         }
-
     }
 }

@@ -59,7 +59,7 @@ open class BaseActivity : ComponentActivity() {
             }
         }
 
-        setContent{
+        setContent {
             val darkTheme = shouldUseDarkTheme(uiState)
 
             // Update the edge to edge configuration to match the theme

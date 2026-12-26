@@ -20,7 +20,7 @@ import com.mshdabiola.model.AnalyticsHelper
 import org.koin.dsl.bind
 import org.koin.dsl.module
 
-val analyticsModule=module {
+val analyticsModule = module {
 
     single {
         object : AnalyticsHelper {

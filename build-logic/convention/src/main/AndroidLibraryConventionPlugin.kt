@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import com.android.build.gradle.LibraryExtension
 import com.mshdabiola.app.configureFlavors
@@ -37,7 +36,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 apply("com.android.library")
                 apply("org.jetbrains.kotlin.android")
                 apply("mshdabiola.android.lint")
-                apply( "org.jetbrains.kotlin.plugin.power-assert")
+                apply("org.jetbrains.kotlin.plugin.power-assert")
                 apply("org.jetbrains.kotlinx.kover")
             }
 
@@ -50,9 +49,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                         "kotlin.test.assertNull",
                     ),
                 )
-
             }
-
 
             extensions.configure<LibraryExtension> {
                 configureKotlinAndroid(this)
@@ -76,6 +73,5 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                 add("implementation", libs.findLibrary("androidx.tracing.ktx").get())
             }
         }
-
     }
 }

@@ -15,7 +15,6 @@
  */
 package com.mshdabiola.data.repository
 
-
 import com.mshdabiola.model.AnalyticsEvent
 import com.mshdabiola.model.AnalyticsHelper
 
@@ -24,8 +23,8 @@ internal fun AnalyticsHelper.logContrastChanged(contrastName: Int) =
         AnalyticsEvent(
             type = "Contrast_changed",
             extras =
-                listOf(
-                    AnalyticsEvent.Param(key = "theme_name", value = contrastName.toString()),
-                ),
+            listOf(
+                AnalyticsEvent.Param(key = "theme_name", value = contrastName.toString()),
+            ),
         ),
     )

@@ -71,6 +71,13 @@ import com.mshdabiola.designsystem.component.CustomWideNavigationRailItem
 import com.mshdabiola.designsystem.drawable.KmtIcons
 import com.mshdabiola.detail.navigation.Detail
 import com.mshdabiola.detail.navigation.navigateToDetail
+import com.mshdabiola.main.navigation.Main
+import com.mshdabiola.model.BuildConfig
+import com.mshdabiola.model.testtag.KmtScaffoldTestTags
+import com.mshdabiola.setting.navigation.Setting
+import com.mshdabiola.ui.LocalSharedTransitionScope
+import com.mshdabiola.ui.SharedTransitionContainer
+import kmtemplate.app.shared.generated.resources.Res
 import kmtemplate.app.shared.generated.resources.add_content_description
 import kmtemplate.app.shared.generated.resources.brand_content_description
 import kmtemplate.app.shared.generated.resources.fab_add_note_text
@@ -79,13 +86,6 @@ import kmtemplate.app.shared.generated.resources.rail_action_expand
 import kmtemplate.app.shared.generated.resources.rail_state_collapsed
 import kmtemplate.app.shared.generated.resources.rail_state_expanded
 import kmtemplate.app.shared.generated.resources.route
-import com.mshdabiola.main.navigation.Main
-import com.mshdabiola.model.BuildConfig
-import com.mshdabiola.model.testtag.KmtScaffoldTestTags
-import com.mshdabiola.setting.navigation.Setting
-import com.mshdabiola.ui.LocalSharedTransitionScope
-import com.mshdabiola.ui.SharedTransitionContainer
-import kmtemplate.app.shared.generated.resources.Res
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
