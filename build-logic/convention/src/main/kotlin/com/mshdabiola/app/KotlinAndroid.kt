@@ -16,30 +16,48 @@
 package com.mshdabiola.app
 
 import com.android.build.api.dsl.CommonExtension
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaPluginExtension
 import org.gradle.kotlin.dsl.configure
 import org.gradle.kotlin.dsl.dependencies
+import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.provideDelegate
 import org.gradle.kotlin.dsl.withType
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
-@OptIn(ExperimentalKotlinGradlePluginApi::class)
 internal fun Project.configureKotlinMultiplatform(
     kotlinMultiplatformExtension: KotlinMultiplatformExtension,
 ) {
     with(kotlinMultiplatformExtension) {
+        val target = extensions.getByType<KotlinMultiplatformAndroidLibraryTarget>()
         jvmToolchain(21)
 
-        androidTarget {
-            compilations.all {
-                compilerOptions.configure {
-                    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+        target.apply {
+            compileSdk {
+                version = release(37) {
+                    minorApiLevel = 1
                 }
             }
+            minSdk = 24
+
+            compilerOptions {
+                this.jvmTarget.set(JvmTarget.JVM_11)
+            }
+//            androidResources {
+//                enable = true
+//            }
+//            withHostTest {
+//                isIncludeAndroidResources = true
+//            }
+//            withDeviceTestBuilder {
+//                sourceSetTreeName = "test"
+//            }.configure {
+//                instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+//            }
         }
         jvm()
 

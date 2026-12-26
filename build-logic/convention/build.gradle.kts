@@ -77,6 +77,7 @@ dependencies {
     compileOnly(libs.jlleitschuh.gradlePlugin)
     compileOnly(libs.detekt.gradlePlugin)
     implementation(libs.truth)
+    compileOnly(libs.android.kotlin.multiplatform.library.gradlePlugin)
 
 
 
@@ -87,7 +88,7 @@ dependencies {
 gradlePlugin {
     plugins {
 
-        register("androidApplicationCompose") {
+        register("AndroidApplicationCompose") {
             id = "mshdabiola.android.application.compose"
             implementationClass = "AndroidApplicationComposeConventionPlugin"
         }
@@ -100,27 +101,32 @@ gradlePlugin {
             implementationClass = "AndroidApplicationFirebaseConventionPlugin"
         }
 
-        register("androidApplication") {
+        register("AndroidApplication") {
             id = "mshdabiola.android.application"
             implementationClass = "AndroidApplicationConventionPlugin"
         }
 
 
-        register("androidLibraryCompose") {
-            id = "mshdabiola.android.library.compose"
-            implementationClass = "AndroidLibraryComposeConventionPlugin"
+        register("kotlinMultiplatformLibraryCompose") {
+            id = "mshdabiola.kotlin.multiplatform.library.compose"
+            implementationClass = "KotlinMultiPlatformLibraryComposeConventionPlugin"
         }
-        register("androidLibraryFlavor") {
+        register("kotlinMultiplatformLibraryFlavor") {
             id = "mshdabiola.android.library.flavor"
-            implementationClass = "AndroidLibraryFlavorsConventionPlugin"
+            implementationClass = "KotlinMultiPlatformLibraryFlavorsConventionPlugin"
         }
         register("androidLibrary") {
             id = "mshdabiola.android.library"
             implementationClass = "AndroidLibraryConventionPlugin"
         }
-        register("androidFeature") {
-            id = "mshdabiola.android.feature"
-            implementationClass = "AndroidFeatureConventionPlugin"
+
+        register("kotlinMultiplatformLibrary") {
+            id = "mshdabiola.kotlin.multiplatform.library"
+            implementationClass = "KotlinMultiPlatformLibraryConventionPlugin"
+        }
+        register("kotlinMultiplatformFeature") {
+            id = "mshdabiola.kotlin.multiplatform.feature"
+            implementationClass = "KotlinMultiPlatformFeatureConventionPlugin"
         }
 
         register("androidTest") {

@@ -13,39 +13,57 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
+import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinJvmCompilation
 
-import org.gradle.kotlin.dsl.implementation
-import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+/*
+ * Designed and developed by 2024 mshdabiola (lawal abiola)
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 /*
  *abiola 2024
  */
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
-    id("mshdabiola.android.library")
-    id("mshdabiola.android.library.compose")
+    id("mshdabiola.kotlin.multiplatform.library")
+    id("mshdabiola.kotlin.multiplatform.library.compose")
 
 }
-
-android {
-    defaultConfig {
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-    namespace = "com.mshdabiola.designsystem"
-}
-
-dependencies {
-
-    debugApi(compose.uiTooling)
-}
+//
+//dependencies {
+//
+//    debugApi(compose.uiTooling)
+//}
 kotlin {
+
+    android {
+        namespace = "com.mshdabiola.designsystem"
+        androidResources {
+                enable = true
+            }
+    }
+
     applyDefaultHierarchyTemplate {
         common {
             group("nonJs") {
-                withAndroidTarget()
-                // withIos()
                 withJvm()
+                // Preferred on newer AGP/KGP withAndroid() extension; if unresolved, use the workaround below:
+                withCompilations { compilation ->
+                    compilation is KotlinJvmCompilation ||
+                        compilation.target is KotlinMultiplatformAndroidLibraryTarget
+                }
             }
         }
     }
@@ -76,13 +94,13 @@ kotlin {
                 api(libs.coil.kt.compose)
                 api(libs.coil.kt.svg)
                 api(libs.coil.kt.network)
-                implementation(libs.components.resources)
+//                implementation(libs.components.resources)
 
             }
 
         androidMain.dependencies {
 
-                implementation(libs.androidx.ui.text.google.fonts)
+            implementation(libs.androidx.ui.text.google.fonts)
 
             }
 
