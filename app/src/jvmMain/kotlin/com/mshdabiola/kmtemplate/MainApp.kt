@@ -42,6 +42,8 @@ import com.mshdabiola.kmtemplate.app.generated.resources.Res
 import com.mshdabiola.kmtemplate.app.generated.resources.desktopicon
 import com.mshdabiola.kmtemplate.di.appModule
 import com.mshdabiola.kmtemplate.ui.KmtApp
+import com.mshdabiola.model.AnalyticsEvent
+import com.mshdabiola.model.AnalyticsHelper
 import com.mshdabiola.model.BuildConfig
 import com.mshdabiola.model.CustomLogWriter
 import com.mshdabiola.model.Platform
@@ -93,6 +95,13 @@ fun main() {
         )
     val applicationModule = module {
         single { getPlatform() } bind Platform::class
+        single {
+            object : AnalyticsHelper {
+                override fun logEvent(event: AnalyticsEvent) {
+                    println("Logging event: $event")
+                }
+            }
+        } bind AnalyticsHelper::class
     }
 
     startKoin {

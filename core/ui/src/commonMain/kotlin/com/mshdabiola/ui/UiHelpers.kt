@@ -16,8 +16,8 @@
 package com.mshdabiola.ui
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mshdabiola.analytics.AnalyticsHelper
-import com.mshdabiola.analytics.NoOpAnalyticsHelper
+import com.mshdabiola.model.AnalyticsHelper
+import com.mshdabiola.model.NoOpAnalyticsHelper
 
 /**
  * Global key used to obtain access to the AnalyticsHelper through a CompositionLocal.
