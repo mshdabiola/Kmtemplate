@@ -16,13 +16,12 @@
 package com.mshdabiola.datastore
 
 // Removed MockK imports
-import androidx.datastore.core.DataStoreFactory
-import androidx.datastore.core.okio.OkioStorage
+import androidx.datastore.core.FileStorage
+import androidx.datastore.preferences.core.PreferencesFileSerializer
 import com.mshdabiola.datastore.model.UserPreferences
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import okio.FileSystem
-import okio.Path.Companion.toOkioPath
 import org.junit.Test
 import java.io.File
 import kotlin.test.assertEquals

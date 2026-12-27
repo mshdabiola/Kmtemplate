@@ -71,6 +71,7 @@ zoomable = "2.17.0"
 versionCode = "29"
 versionName = "1.2.20"
 desktopCode = "1.2.19"
+datastorePreferencesCoreJvm = "1.3.0"
 
 
 [libraries]
@@ -182,6 +183,7 @@ truth = { group = "com.google.truth", name = "truth", version.ref = "truth" }
 ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "ui" }
 ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "uiToolingPreview" }
 zoomable = { module = "net.engawapg.lib:zoomable", version.ref = "zoomable" }
+androidx-datastore-preferences-core-jvm = { group = "androidx.datastore", name = "datastore-preferences-core-jvm", version.ref = "datastorePreferencesCoreJvm" }
 
 
 [plugins]
