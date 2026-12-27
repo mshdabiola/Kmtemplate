@@ -28,7 +28,7 @@ import org.koin.dsl.module
 
 val testDataModule =
     module {
-        includes(testDispatcherModule)
+        includes(testDispatcherModule, fakeAnalyticsModule)
         singleOf(::FakeNetworkRepository) bind NetworkRepository::class
         singleOf(::FakeNoteRepository) bind NoteRepository::class
         singleOf(::FakeUserDataRepository) bind UserDataRepository::class
