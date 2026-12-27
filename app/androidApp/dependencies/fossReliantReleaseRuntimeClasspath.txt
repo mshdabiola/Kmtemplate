@@ -312,6 +312,7 @@ org.jetbrains.compose.ui:ui-unit:1.13.0
 org.jetbrains.compose.ui:ui-util-android:1.13.0
 org.jetbrains.compose.ui:ui-util:1.13.0
 org.jetbrains.compose.ui:ui:1.13.0
+org.jetbrains.kotlin:kotlin-stdlib-common:2.5.0
 org.jetbrains.kotlin:kotlin-stdlib:2.5.0
 org.jetbrains.kotlinx:atomicfu-jvm:0.28.0
 org.jetbrains.kotlinx:atomicfu:0.28.0
