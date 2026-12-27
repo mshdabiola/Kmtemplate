@@ -16,47 +16,42 @@
 package com.mshdabiola.datastore
 
 import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
 import com.mshdabiola.datastore.model.UserPreferences
+import com.mshdabiola.datastore.model.toUserPreferences
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 class RealUserPreferencesDataSource(
-    private val userdata: DataStore<UserPreferences>,
+    private val userdata: DataStore<Preferences>,
 ) : UserPreferencesDataSource {
-    override val userPreferences: Flow<UserPreferences>
-        get() =
-            userdata
-                .data
 
-    override suspend fun setContrast(contrast: Int) {
-        userdata.updateData {
-            it.copy(contrast = contrast)
-        }
-    }
+    override val userPreferences: Flow<UserPreferences> =
+        userdata.data.map { it.toUserPreferences() }
 
-    override suspend fun setDarkThemeConfig(darkThemeConfig: Int) {
-        userdata.updateData { it.copy(darkThemeConfig = darkThemeConfig) }
-    }
+    override suspend fun setContrast(contrast: Int) =
+        setValue(PrefKeys.CONTRAST, contrast)
 
-    override suspend fun setDynamicColorPreference(useDynamicColor: Boolean) {
-        userdata.updateData { it.copy(useDynamicColor = useDynamicColor) }
-    }
+    override suspend fun setDarkThemeConfig(darkThemeConfig: Int) =
+        setValue(PrefKeys.DARK_THEME_CONFIG, darkThemeConfig)
 
-    override suspend fun setShouldHideOnboarding(shouldHideOnboarding: Boolean) {
-        userdata.updateData { it.copy(shouldHideOnboarding = shouldHideOnboarding) }
-    }
+    override suspend fun setDynamicColorPreference(useDynamicColor: Boolean) =
+        setValue(PrefKeys.IS_DYNAMIC_COLOR, useDynamicColor)
 
-    override suspend fun setShouldShowGradientBackground(shouldShowGradientBackground: Boolean) {
-        userdata.updateData { it.copy(shouldShowGradientBackground = shouldShowGradientBackground) }
-    }
+    override suspend fun setShouldHideOnboarding(shouldHideOnboarding: Boolean) =
+        setValue(PrefKeys.SHOW_BOARDING, shouldHideOnboarding)
+
+    override suspend fun setShouldShowGradientBackground(shouldShowGradientBackground: Boolean) =
+        setValue(PrefKeys.SHOW_GRADIENT, shouldShowGradientBackground)
 
     /**
      * Persistently updates the user's preferred language in the DataStore.
      *
      * @param language The language identifier to store for the user preferences (e.g., a language or locale tag).
      */
-    override suspend fun setLanguage(language: String) {
-        userdata.updateData { it.copy(language = language) }
-    }
+    override suspend fun setLanguage(language: String) =
+        setValue(PrefKeys.LANGUAGE, language)
 
     /**
      * Persist the user's preference for receiving updates from pre-release channels.
@@ -66,9 +61,8 @@ class RealUserPreferencesDataSource(
      *
      * @param updateFromPreRelease true to enable receiving pre-release updates; false to disable.
      */
-    override suspend fun setUpdateFromPreRelease(updateFromPreRelease: Boolean) {
-        userdata.updateData { it.copy(updateFromPreRelease = updateFromPreRelease) }
-    }
+    override suspend fun setUpdateFromPreRelease(updateFromPreRelease: Boolean) =
+        setValue(PrefKeys.UPDATE_PRE_RELEASE, updateFromPreRelease)
 
     /**
      * Persist the user's preference for showing the update dialog.
@@ -77,7 +71,12 @@ class RealUserPreferencesDataSource(
      *
      * @param showUpdateDialog true to show the update dialog to the user; false to hide it.
      */
-    override suspend fun setShowUpdateDialog(showUpdateDialog: Boolean) {
-        userdata.updateData { it.copy(showUpdateDialog = showUpdateDialog) }
+    override suspend fun setShowUpdateDialog(showUpdateDialog: Boolean) =
+        setValue(PrefKeys.SHOW_UPDATE_DIALOG, showUpdateDialog)
+
+    private suspend fun <T> setValue(key: Preferences.Key<T>, value: T) {
+        userdata.edit { preferences ->
+            preferences[key] = value
+        }
     }
 }

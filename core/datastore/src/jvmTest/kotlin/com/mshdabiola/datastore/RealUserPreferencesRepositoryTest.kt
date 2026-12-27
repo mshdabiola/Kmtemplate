@@ -36,19 +36,15 @@ class RealUserPreferencesRepositoryTest {
         if (path.exists()) {
             path.delete()
         }
-        val testDataStore = DataStoreFactory.create(
-            storage =
-            OkioStorage(
-                fileSystem = FileSystem.SYSTEM,
-                serializer = UserDataJsonSerializer,
-                producePath = {
-                    if (!path.parentFile.exists()) {
-                        path.mkdirs()
-                    }
-                    path.toOkioPath()
+        val testDataStore = createDataStore(
+            storage = FileStorage(
+                serializer = PreferencesFileSerializer,
+                produceFile = {
+                    File(FileSystem.SYSTEM_TEMPORARY_DIRECTORY.toFile(), dataStoreFileName)
                 },
             ),
         )
+
         return RealUserPreferencesDataSource(testDataStore)
     }
 

@@ -15,16 +15,19 @@
  */
 package com.mshdabiola.datastore.di
 
-import com.mshdabiola.datastore.RealUserPreferencesDataSource
-import com.mshdabiola.datastore.UserPreferencesDataSource
 import org.koin.core.module.Module
-import org.koin.dsl.bind
+import org.koin.core.qualifier.qualifier
 import org.koin.dsl.module
 
 actual val datastoreModule: Module
     get() =
         module {
-            single {
-                RealUserPreferencesDataSource()
-            } bind UserPreferencesDataSource::class
+            single(qualifier = qualifier("userdata")) {
+                createDataStore(
+                    storage = WebLocalStorage(
+                        serializer = PreferencesSerializer,
+                        name = dataStoreFileName
+                    )
+                )
+            }
         }

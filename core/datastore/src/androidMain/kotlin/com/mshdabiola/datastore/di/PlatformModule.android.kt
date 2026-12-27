@@ -16,7 +16,10 @@
 package com.mshdabiola.datastore.di
 
 import android.content.Context
-import com.mshdabiola.datastore.createDataStoreUserData
+import androidx.datastore.core.FileStorage
+import androidx.datastore.preferences.core.PreferencesFileSerializer
+import com.mshdabiola.datastore.createDataStore
+import com.mshdabiola.datastore.dataStoreFileName
 import org.koin.core.module.Module
 import org.koin.core.qualifier.qualifier
 import org.koin.dsl.module
@@ -24,11 +27,14 @@ import org.koin.dsl.module
 actual val datastoreModule: Module
     get() =
         module {
-            includes(commonModule)
 
             single(qualifier = qualifier("userdata")) {
                 val context: Context = get()
-
-                createDataStoreUserData { context.filesDir.resolve("userdata").absolutePath }
+                createDataStore(
+                    storage = FileStorage(
+                        serializer = PreferencesFileSerializer,
+                        produceFile = { context.filesDir.resolve(dataStoreFileName) }
+                    )
+                )
             }
         }
