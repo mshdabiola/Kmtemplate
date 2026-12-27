@@ -24,7 +24,7 @@ import co.touchlab.kermit.koin.KermitKoinLogger
 import co.touchlab.kermit.koin.kermitLoggerModule
 import co.touchlab.kermit.loggerConfigInit
 import co.touchlab.kermit.platformLogWriter
-import com.mshdabiola.com.mshdabiola.kmtemplate.analyticsModule
+import com.mshdabiola.kmtemplate.analyticsModule
 import com.mshdabiola.kmtemplate.di.appModule
 import com.mshdabiola.model.BuildType
 import com.mshdabiola.model.Flavor
