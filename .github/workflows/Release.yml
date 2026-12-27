@@ -101,7 +101,7 @@ jobs:
       - name: Sign google play APK
         uses: r0adkll/sign-android-release@v1.0.4
         with:
-          releaseDirectory: app/build/outputs/apk/googlePlay/release
+          releaseDirectory: app/androidApp/build/outputs/apk/googlePlay/release
           signingKeyBase64: ${{ secrets.SIGNING_KEY2 }}
           alias: ${{ secrets.ALIAS }}
           keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
@@ -121,7 +121,7 @@ jobs:
       - name: Sign foss reliant APK
         uses: r0adkll/sign-android-release@v1.0.4
         with:
-          releaseDirectory: app/build/outputs/apk/fossReliant/release
+          releaseDirectory: app/androidApp/build/outputs/apk/fossReliant/release
           signingKeyBase64: ${{ secrets.SIGNING_KEY2 }}
           alias: ${{ secrets.ALIAS }}
           keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
@@ -142,7 +142,7 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           body: ${{ steps.release_notes.outputs.release_notes }}
-          artifacts: "app/build/outputs/apk/**/**/**/*.apk,app/build/outputs/mapping/**/**/*.txt"
+          artifacts: "app/androidApp/build/outputs/apk/**/**/**/*.apk,app/androidApp/build/outputs/mapping/**/**/*.txt"
           allowUpdates: true
           generateReleaseNotes: true
           prerelease: false
@@ -199,13 +199,13 @@ jobs:
         run: ./gradlew kotlinUpgradeYarnLock
 
       - name: Build web app
-        run: ./gradlew app:wasmJsBrowserDistribution
+        run: ./gradlew app:webApp:wasmJsBrowserDistribution
 
       - name: Deploy
         uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
           GITHUB_TOKEN: ${{ secrets.TOKEN }}
           BRANCH: release-web-app # The branch the action should deploy to.
-          FOLDER: app/build/dist/wasmJs/productionExecutable # The folder the action should deploy.
+          FOLDER: app/webApp/build/dist/wasmJs/productionExecutable # The folder the action should deploy.
           CLEAN: true # Automatically remove deleted files from the deploy branch
 

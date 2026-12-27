@@ -15,8 +15,8 @@
  */
 package com.mshdabiola.data.repository
 
-import com.mshdabiola.analytics.AnalyticsEvent
-import com.mshdabiola.analytics.AnalyticsHelper
+import com.mshdabiola.model.AnalyticsEvent
+import com.mshdabiola.model.AnalyticsHelper
 
 internal fun AnalyticsHelper.logContrastChanged(contrastName: Int) =
     logEvent(

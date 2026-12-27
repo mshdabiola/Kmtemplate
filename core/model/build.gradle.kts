@@ -13,11 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-@Suppress("DSL_SCOPE_VIOLATION")
+
 plugins {
-    id("mshdabiola.android.library")
+    id("mshdabiola.kotlin.multiplatform.library")
 }
 
-android {
-    namespace = "com.mshdabiola.model"
+kotlin {
+
+    android {
+        namespace = "com.mshdabiola.model"
+// build.gradle.kts
+
+    }
+
 }

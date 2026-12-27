@@ -19,22 +19,22 @@ import org.jetbrains.compose.ExperimentalComposeLibrary
  *abiola 2024
  */
 plugins {
-    id("mshdabiola.android.library")
-    id("mshdabiola.android.library.compose")
+    id("mshdabiola.kotlin.multiplatform.library")
+    id("mshdabiola.kotlin.multiplatform.library.compose")
 }
 
-android {
-    namespace = "com.mshdabiola.testing"
-}
 
 kotlin {
 
+    android {
+        namespace = "com.mshdabiola.testing"
+    }
     sourceSets {
         @OptIn(ExperimentalComposeLibrary::class)
         commonMain.dependencies {
                 api(kotlin("test"))
                 implementation(projects.core.model)
-            implementation(projects.core.analytics)
+//            implementation(projects.core.analytics)
                 api(projects.core.data)
                 api(projects.core.designsystem)
 

@@ -15,8 +15,8 @@
  */
 package com.mshdabiola.testing.util
 
-import com.mshdabiola.analytics.AnalyticsEvent
-import com.mshdabiola.analytics.AnalyticsHelper
+import com.mshdabiola.model.AnalyticsEvent
+import com.mshdabiola.model.AnalyticsHelper
 
 class TestAnalyticsHelper : AnalyticsHelper {
     private val events = mutableListOf<AnalyticsEvent>()
