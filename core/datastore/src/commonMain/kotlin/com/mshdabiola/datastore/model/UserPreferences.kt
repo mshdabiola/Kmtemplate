@@ -46,7 +46,8 @@ fun Preferences.toUserPreferences(): UserPreferences = UserPreferences(
 
 fun UserPreferences.toPreferences(base: Preferences? = null): Preferences =
     base?.toMutablePreferences()?.apply { writeTo(this) }
-        ?: androidx.datastore.preferences.core.mutablePreferencesOf().apply { writeTo(this)
+        ?: androidx.datastore.preferences.core.mutablePreferencesOf().apply {
+            writeTo(this)
         }
 
 fun UserPreferences.writeTo(target: MutablePreferences) {

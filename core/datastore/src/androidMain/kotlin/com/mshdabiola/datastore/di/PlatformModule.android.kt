@@ -33,8 +33,8 @@ actual val datastoreModule: Module
                 createDataStore(
                     storage = FileStorage(
                         serializer = PreferencesFileSerializer,
-                        produceFile = { context.filesDir.resolve(dataStoreFileName) }
-                    )
+                        produceFile = { context.filesDir.resolve(dataStoreFileName) },
+                    ),
                 )
             }
         }

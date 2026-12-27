@@ -26,8 +26,8 @@ actual val datastoreModule: Module
                 createDataStore(
                     storage = WebLocalStorage(
                         serializer = PreferencesSerializer,
-                        name = dataStoreFileName
-                    )
+                        name = dataStoreFileName,
+                    ),
                 )
             }
         }
