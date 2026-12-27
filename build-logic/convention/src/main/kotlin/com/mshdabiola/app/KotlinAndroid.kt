@@ -60,12 +60,14 @@ internal fun Project.configureKotlinMultiplatform(
 //            }
         }
         jvm()
-
+//        js {
+//            browser()
+//            binaries.executable()
+//        }
         @OptIn(ExperimentalWasmDsl::class)
         wasmJs {
             browser()
             binaries.library()
-            binaries.executable()
         }
     }
 }

@@ -49,15 +49,10 @@ kotlin {
     android {
         namespace = "com.mshdabiola.kmtemplate.app.shared"
     }
-
-    applyDefaultHierarchyTemplate {
-        common {
-            group("nonJs") {
-                withAndroidTarget()
-                // withIos()
-                withJvm()
-            }
-        }
+    wasmJs {
+        browser()
+        binaries.library()
+        binaries.executable()
     }
 
     sourceSets {
