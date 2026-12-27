@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.compose.compiler)
     alias(libs.plugins.conveyor)
     id("mshdabiola.kover")
+    id("mshdabiola.spotless")
 
 }
 

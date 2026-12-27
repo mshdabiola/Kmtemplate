@@ -37,7 +37,7 @@
 plugins {
     id("mshdabiola.kotlin.multiplatform.library")
     id("mshdabiola.kotlin.multiplatform.library.compose")
-
+    id("mshdabiola.spotless")
 }
 //
 //dependencies {
