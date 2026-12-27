@@ -21,19 +21,11 @@ plugins {
     id("mshdabiola.android.application.flavor")
     alias(libs.plugins.jetbrainsCompose)
     alias(libs.plugins.baselineprofile)
-    alias(libs.plugins.composehot)
     alias(libs.plugins.screenshot)
-
 }
 
 
 dependencies {
-
-//    linuxAmd64(compose.desktop.linux_x64)
-//    macAmd64(compose.desktop.macos_x64)
-//    macAarch64(compose.desktop.macos_arm64)
-//    windowsAmd64(compose.desktop.windows_x64)
-
     implementation(libs.koin.android)
 
     implementation(libs.koin.core)
