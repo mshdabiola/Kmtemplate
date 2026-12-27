@@ -37,7 +37,7 @@
             tools:targetApi="33" />
 
         <activity
-            android:name="com.mshdabiola.com.mshdabiola.kmtemplate.MainActivity"
+            android:name="com.mshdabiola.kmtemplate.MainActivity"
             android:exported="true"
             android:label="@string/app_name">
             <intent-filter>

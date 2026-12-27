@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.mshdabiola.com.mshdabiola.kmtemplate
+package com.mshdabiola.kmtemplate
 
 import com.mshdabiola.kmtemplate.BaseActivity
 
