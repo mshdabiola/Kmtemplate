@@ -28,4 +28,6 @@ object PrefKeys {
     val UPDATE_PRE_RELEASE = booleanPreferencesKey("update_pre_release")
     val SHOW_UPDATE_DIALOG = booleanPreferencesKey("show_update_dialog")
     val SHOW_BOARDING = booleanPreferencesKey("show_boarding")
+    val LEGACY_ANDROID_SETTINGS_MIGRATED =
+        booleanPreferencesKey("legacy_android_settings_migrated")
 }

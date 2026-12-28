@@ -31,7 +31,7 @@ class RealUserPreferencesRepositoryTest {
     private val initialUserSettings = UserPreferences()
 
     private fun getDataStore(name: String): RealUserPreferencesDataSource {
-        val path = File(FileSystem.SYSTEM_TEMPORARY_DIRECTORY.toFile(), "$name.json")
+        val path = File(FileSystem.SYSTEM_TEMPORARY_DIRECTORY.toFile(), "$name.preferences_pb")
         if (path.exists()) {
             path.delete()
         }
@@ -39,7 +39,7 @@ class RealUserPreferencesRepositoryTest {
             storage = FileStorage(
                 serializer = PreferencesFileSerializer,
                 produceFile = {
-                    File(FileSystem.SYSTEM_TEMPORARY_DIRECTORY.toFile(), dataStoreFileName)
+                    path
                 },
             ),
         )
