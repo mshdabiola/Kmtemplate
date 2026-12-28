@@ -15,7 +15,6 @@
  */
 package com.mshdabiola.database.di
 
-
 import androidx.room3.Room
 import androidx.room3.RoomDatabase
 import androidx.sqlite.driver.web.WebWorkerSQLiteDriver
@@ -24,7 +23,6 @@ import com.mshdabiola.database.util.Constant.DATABASE_NAME
 import org.koin.core.module.Module
 import org.koin.dsl.module
 import org.w3c.dom.Worker
-
 
 actual val databaseModule: Module
     get() =
@@ -35,7 +33,7 @@ actual val databaseModule: Module
             includes(daoModules)
         }
 
-//fun getDatabaseBuilder(): RoomDatabase.Builder<KmtDatabase> =
+// fun getDatabaseBuilder(): RoomDatabase.Builder<KmtDatabase> =
 //    Room.databaseBuilder<KmtDatabase>(DATABASE_NAME)
 //        .setDriver(WebWorkerSQLiteDriver(Worker("sqlite-worker.js")))
 //        .setQueryCoroutineContext(Dispatchers.Default)
@@ -44,7 +42,6 @@ fun getDatabaseBuilder(): RoomDatabase.Builder<KmtDatabase> =
     Room.databaseBuilder<KmtDatabase>(name = DATABASE_NAME)
         .setDriver(WebWorkerSQLiteDriver(createSQLiteWorker()))
         .fallbackToDestructiveMigration(true)
-
 
 // Webpack recognises `new Worker(new URL(...))` and bundles the worker,
 // which allows the worker.js to use ES module `import` syntax.
