@@ -16,13 +16,12 @@
 package com.mshdabiola.datastore
 
 // Removed MockK imports
-import androidx.datastore.core.DataStoreFactory
-import androidx.datastore.core.okio.OkioStorage
+import androidx.datastore.core.FileStorage
+import androidx.datastore.preferences.core.PreferencesFileSerializer
 import com.mshdabiola.datastore.model.UserPreferences
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import okio.FileSystem
-import okio.Path.Companion.toOkioPath
 import org.junit.Test
 import java.io.File
 import kotlin.test.assertEquals
@@ -32,23 +31,19 @@ class RealUserPreferencesRepositoryTest {
     private val initialUserSettings = UserPreferences()
 
     private fun getDataStore(name: String): RealUserPreferencesDataSource {
-        val path = File(FileSystem.SYSTEM_TEMPORARY_DIRECTORY.toFile(), "$name.json")
+        val path = File(FileSystem.SYSTEM_TEMPORARY_DIRECTORY.toFile(), "$name.preferences_pb")
         if (path.exists()) {
             path.delete()
         }
-        val testDataStore = DataStoreFactory.create(
-            storage =
-            OkioStorage(
-                fileSystem = FileSystem.SYSTEM,
-                serializer = UserDataJsonSerializer,
-                producePath = {
-                    if (!path.parentFile.exists()) {
-                        path.mkdirs()
-                    }
-                    path.toOkioPath()
+        val testDataStore = createDataStore(
+            storage = FileStorage(
+                serializer = PreferencesFileSerializer,
+                produceFile = {
+                    path
                 },
             ),
         )
+
         return RealUserPreferencesDataSource(testDataStore)
     }
 

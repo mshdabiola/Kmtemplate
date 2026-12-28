@@ -34,10 +34,8 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinJvmCompilation
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-@Suppress("DSL_SCOPE_VIOLATION")
 plugins {
     id("mshdabiola.kotlin.multiplatform.library")
-    alias(libs.plugins.kotlin.serialization)
 }
 
 
@@ -47,36 +45,15 @@ kotlin {
         namespace = "com.mshdabiola.datastore"
         //proguard here
     }
-    applyDefaultHierarchyTemplate {
-        common {
-            group("nonJs") {
-                withJvm()
-                // Preferred on newer AGP/KGP withAndroid() extension; if unresolved, use the workaround below:
-                withCompilations { compilation ->
-                    compilation is KotlinJvmCompilation ||
-                        compilation.target is KotlinMultiplatformAndroidLibraryTarget
-                }
-            }
-        }
-    }
+
 
     sourceSets {
         commonMain.dependencies {
-            implementation(libs.kotlinx.serialization.json)
+            implementation(libs.androidx.datastore.core)
+            implementation(libs.androidx.datastore.preferences.core)
         }
-
-        wasmJsMain.dependencies{
-            implementation(libs.kstore.storage)
-            implementation(libs.kstore)
-//            implementation(libs.kotlinx.browser)
-
+        wasmJsMain.dependencies {
+            implementation(libs.androidx.datastore.core.okio)
         }
-        val nonJsMain by getting {
-            dependencies {
-                implementation(libs.androidx.dataStore.core)
-                implementation(libs.androidx.datastore.core.okio)
-            }
-        }
-
     }
 }

@@ -15,18 +15,37 @@
  */
 package com.mshdabiola.datastore.di
 
-import com.mshdabiola.datastore.createDataStoreUserData
+import androidx.datastore.core.FileStorage
+import androidx.datastore.preferences.core.PreferencesFileSerializer
+import com.mshdabiola.datastore.DATA_STORE_FILE_NAME
+import com.mshdabiola.datastore.RealUserPreferencesDataSource
+import com.mshdabiola.datastore.UserPreferencesDataSource
+import com.mshdabiola.datastore.createDataStore
 import org.koin.core.module.Module
 import org.koin.core.qualifier.qualifier
+import org.koin.dsl.bind
 import org.koin.dsl.module
+import java.io.File
 
 val datastorePath = System.getProperty("java.io.tmpdir") + "/kmtemplate"
 actual val datastoreModule: Module
     get() =
         module {
-            includes(commonModule)
-
             single(qualifier = qualifier("userdata")) {
-                createDataStoreUserData { "$datastorePath/userdataE" }
+                createDataStore(
+                    storage = FileStorage(
+                        serializer = PreferencesFileSerializer,
+                        produceFile = {
+                            File(datastorePath, DATA_STORE_FILE_NAME).apply {
+                                parentFile?.mkdirs()
+                            }
+                        },
+                    ),
+                )
             }
+            single {
+                RealUserPreferencesDataSource(
+                    userdata = get(qualifier = qualifier("userdata")),
+                )
+            } bind UserPreferencesDataSource::class
         }

@@ -15,12 +15,12 @@
  */
 package com.mshdabiola.datastore.model
 
-import kotlinx.serialization.Serializable
+import androidx.datastore.preferences.core.Preferences
+import com.mshdabiola.datastore.PrefKeys
 
 /**
  * Class summarizing user interest data
  */
-@Serializable
 data class UserPreferences(
     val contrast: Int = 0,
     val darkThemeConfig: Int = 0,
@@ -30,4 +30,15 @@ data class UserPreferences(
     val language: String = "en-US",
     val updateFromPreRelease: Boolean = false,
     val showUpdateDialog: Boolean = false,
+)
+fun Preferences.toUserPreferences(): UserPreferences = UserPreferences(
+    contrast = this[PrefKeys.CONTRAST] ?: 0,
+    darkThemeConfig = this[PrefKeys.DARK_THEME_CONFIG] ?: 0,
+    useDynamicColor = this[PrefKeys.IS_DYNAMIC_COLOR] ?: false,
+    // Verify whether SHOW_BOARDING means "hide onboarding" or needs !this[PrefKeys.SHOW_BOARDING]
+    shouldHideOnboarding = this[PrefKeys.SHOW_BOARDING] ?: false,
+    shouldShowGradientBackground = this[PrefKeys.SHOW_GRADIENT] ?: false,
+    language = this[PrefKeys.LANGUAGE] ?: "en-US",
+    updateFromPreRelease = this[PrefKeys.UPDATE_PRE_RELEASE] ?: false,
+    showUpdateDialog = this[PrefKeys.SHOW_UPDATE_DIALOG] ?: false,
 )

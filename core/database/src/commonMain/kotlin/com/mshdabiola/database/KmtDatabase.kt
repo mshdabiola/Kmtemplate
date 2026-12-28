@@ -13,13 +13,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.mshdabiola.database.model
+package com.mshdabiola.database
 
-import kotlinx.serialization.Serializable
+import androidx.room3.ConstructedBy
+import androidx.room3.Database
+import androidx.room3.RoomDatabase
+import androidx.room3.RoomDatabaseConstructor
+import com.mshdabiola.database.dao.NoteDao
+import com.mshdabiola.database.model.NoteEntity
 
-@Serializable
-data class NoteEntity(
-    val id: Long?,
-    val title: String,
-    val content: String,
+@Suppress("EXPECT_ACTUAL_CLASSIFIERS_ARE_IN_BETA_WARNING")
+expect object KmtDatabaseCtor : RoomDatabaseConstructor<KmtDatabase>
+
+@Database(
+    entities = [NoteEntity::class],
+    version = 1,
+    exportSchema = true,
 )
+@ConstructedBy(KmtDatabaseCtor::class)
+abstract class KmtDatabase : RoomDatabase() {
+    abstract fun getNoteDao(): NoteDao
+}

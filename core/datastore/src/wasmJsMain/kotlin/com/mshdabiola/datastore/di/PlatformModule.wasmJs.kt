@@ -15,16 +15,31 @@
  */
 package com.mshdabiola.datastore.di
 
+import androidx.datastore.core.okio.WebLocalStorage
+import androidx.datastore.preferences.core.PreferencesSerializer
+import com.mshdabiola.datastore.DATA_STORE_FILE_NAME
 import com.mshdabiola.datastore.RealUserPreferencesDataSource
 import com.mshdabiola.datastore.UserPreferencesDataSource
+import com.mshdabiola.datastore.createDataStore
 import org.koin.core.module.Module
+import org.koin.core.qualifier.qualifier
 import org.koin.dsl.bind
 import org.koin.dsl.module
 
 actual val datastoreModule: Module
     get() =
         module {
+            single(qualifier = qualifier("userdata")) {
+                createDataStore(
+                    storage = WebLocalStorage(
+                        serializer = PreferencesSerializer,
+                        name = DATA_STORE_FILE_NAME,
+                    ),
+                )
+            }
             single {
-                RealUserPreferencesDataSource()
+                RealUserPreferencesDataSource(
+                    userdata = get(qualifier = qualifier("userdata")),
+                )
             } bind UserPreferencesDataSource::class
         }

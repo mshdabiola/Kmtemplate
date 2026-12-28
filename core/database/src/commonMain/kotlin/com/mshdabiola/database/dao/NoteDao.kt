@@ -15,11 +15,11 @@
  */
 package com.mshdabiola.database.dao
 
-import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.Query
-import androidx.room.Update
-import androidx.room.Upsert
+import androidx.room3.Dao
+import androidx.room3.Insert
+import androidx.room3.Query
+import androidx.room3.Update
+import androidx.room3.Upsert
 import com.mshdabiola.database.model.NoteEntity
 import kotlinx.coroutines.flow.Flow
 
@@ -40,14 +40,11 @@ interface NoteDao {
     @Query("SELECT * FROM note_table WHERE id = :id")
     fun getOne(id: Long): Flow<NoteEntity?>
 
-    @Query("DELETE FROM NOTE_TABLE WHERE id = :id")
+    @Query("DELETE FROM note_table WHERE id = :id")
     suspend fun delete(id: Long)
 
     @Upsert
     suspend fun insertAll(notes: List<NoteEntity>)
-
-//    @Query("SELECT * FROM note_table")
-//   suspend fun pagingSource(): PagingSource<Int, NoteEntity>
 
     @Query("DELETE FROM note_table")
     suspend fun clearAll()

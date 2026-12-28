@@ -15,7 +15,7 @@
  */
 package com.mshdabiola.database.di
 
-import androidx.room.Room
+import androidx.room3.Room
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import com.mshdabiola.database.KmtDatabase
 import com.mshdabiola.database.util.Constant.DATABASE_NAME

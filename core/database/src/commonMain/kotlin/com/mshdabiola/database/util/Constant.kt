@@ -13,25 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.mshdabiola.database.dao
+package com.mshdabiola.database.util
 
-import com.mshdabiola.database.model.NoteEntity
-import kotlinx.coroutines.flow.Flow
-
-interface NoteDao {
-    suspend fun upsert(noteEntity: NoteEntity): Long
-
-    suspend fun insert(noteEntity: NoteEntity): Long
-
-    suspend fun update(noteEntity: NoteEntity)
-
-    fun getAll(): Flow<List<NoteEntity>>
-
-    fun getOne(id: Long): Flow<NoteEntity?>
-
-    suspend fun delete(id: Long)
-
-    suspend fun insertAll(notes: List<NoteEntity>)
-
-    suspend fun clearAll()
+object Constant {
+    const val DATABASE_NAME = "kmt_database.db"
 }

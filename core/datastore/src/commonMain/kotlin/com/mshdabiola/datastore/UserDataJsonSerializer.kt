@@ -13,21 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.mshdabiola.datastore.di
+package com.mshdabiola.datastore
 
-import com.mshdabiola.datastore.RealUserPreferencesDataSource
-import com.mshdabiola.datastore.UserPreferencesDataSource
-import org.koin.core.qualifier.qualifier
-import org.koin.dsl.bind
-import org.koin.dsl.module
+import androidx.datastore.core.DataStore
+import androidx.datastore.core.DataStoreFactory
+import androidx.datastore.core.Storage
+import androidx.datastore.preferences.core.Preferences
 
-internal val commonModule =
-    module {
-        // single { Dispatchers.IO }
+fun createDataStore(storage: Storage<Preferences>): DataStore<Preferences> =
+    DataStoreFactory.create(storage = storage)
 
-        single {
-            RealUserPreferencesDataSource(
-                userdata = get(qualifier = qualifier("userdata")),
-            )
-        } bind UserPreferencesDataSource::class
-    }
+internal const val DATA_STORE_FILE_NAME = "dice.preferences_pb"

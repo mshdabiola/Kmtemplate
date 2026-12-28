@@ -37,62 +37,38 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinJvmCompilation
 
 plugins {
     id("mshdabiola.kotlin.multiplatform.library")
-//    id("mshdabiola.android.room")
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
-    alias(libs.plugins.kotlin.serialization)
-
-
-
-
 }
-room {
+room3 {
     schemaDirectory("$projectDir/schemas")
 }
 dependencies {
-    //add("implementation", libs.findLibrary("room.runtime").get())
-    //add("implementation", libs.findLibrary("room.ktx").get())
-    //add("implementation", libs.findLibrary("room.paging").get())
-    //add("ksp", libs.findLibrary("room.compiler").get())
-     add("kspAndroid", libs.room.compiler)
+    add("kspAndroid", libs.room.compiler)
     add("kspJvm", libs.room.compiler)
-
-
+    add("kspWasmJs", libs.room.compiler)
 }
 kotlin {
 
     android {
         namespace = "com.mshdabiola.database"
     }
-    applyDefaultHierarchyTemplate {
-        common {
-            group("nonJs") {
-                withJvm()
-                // Preferred on newer AGP/KGP withAndroid() extension; if unresolved, use the workaround below:
-                withCompilations { compilation ->
-                    compilation is KotlinJvmCompilation ||
-                        compilation.target is KotlinMultiplatformAndroidLibraryTarget
-                }
-            }
-        }
-    }
+
     sourceSets {
         all {
             languageSettings.optIn("kotlin.experimental.ExperimentalObjCName")
         }
-
-        wasmJsMain.dependencies{
-            implementation(libs.kstore.storage)
-            implementation(libs.kstore)
-//            implementation(libs.kotlinx.browser)
-            implementation(libs.kotlinx.serialization.json)
-
-
+        androidMain.dependencies {
+            implementation(libs.sqlite.bundled)
         }
-        val nonJsMain by getting {
-            dependencies {
-                implementation(libs.room.runtime)
-            }
+        commonMain.dependencies {
+            implementation(libs.room.runtime)
+        }
+        wasmJsMain.dependencies {
+            implementation(libs.kotlinx.browser)
+            implementation(libs.sqlite.web)
+            implementation(npm("@sqlite.org/sqlite-wasm", "3.55.0-build1"))
+            implementation(npm("sqlite-wasm-worker", project.file("sqlite-wasm-worker")))
         }
         jvmMain.dependencies {
            implementation(libs.sqlite.bundled)
