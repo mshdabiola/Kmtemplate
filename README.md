@@ -314,11 +314,10 @@ Run all JVM tests with:
 
 Compose Screenshot Testing helps prevent visual regressions by comparing the current UI against baseline images ("goldens").
 
-Automated screenshot tests are powered by the Compose Screenshot Test. Key Gradle tasks include:
+Automated screenshot tests are powered by Compose Preview Screenshot Testing with AGP test suites. Key Gradle tasks include:
 
-  * `validateFossReliantDebugScreenshotTest`: Run all screenshot tests and compare with baseline images to detect visual changes.
-  * `updateFossReliantDebugScreenshotTest`: Update baseline images after intentional UI changes.
-  * `testFossReliantDebugScreenshotTest`: Generate comparison images highlighting differences between failed tests and baselines.
+  * `testScreenshotTestDefaultFossReliantDebugTestSuite`: Run all screenshot tests, compare against baseline images, and generate an HTML diff report at `app/androidApp/build/reports/tests/testScreenshotTestDefaultFossReliantDebugTestSuite/index.html`.
+  * `updateScreenshotTestDefaultFossReliantDebugTestSuite`: Update baseline reference images in `app/androidApp/src/screenshotTestDefaultFossReliantDebug/reference/` after intentional UI changes.
 
 These tools ensure your UI remains visually consistent and any unintended changes are caught early.
 
@@ -396,4 +395,3 @@ A huge thank you to all the amazing people who have contributed to this project:
 ## 📝 License
 
 Kmtemplate is distributed under the terms of the Apache License, Version 2.0. See the [LICENSE](LICENSE) file for details.
-
