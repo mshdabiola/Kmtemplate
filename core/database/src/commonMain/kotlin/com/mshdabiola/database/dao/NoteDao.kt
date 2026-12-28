@@ -40,7 +40,7 @@ interface NoteDao {
     @Query("SELECT * FROM note_table WHERE id = :id")
     fun getOne(id: Long): Flow<NoteEntity?>
 
-    @Query("DELETE FROM NOTE_TABLE WHERE id = :id")
+    @Query("DELETE FROM note_table WHERE id = :id")
     suspend fun delete(id: Long)
 
     @Upsert

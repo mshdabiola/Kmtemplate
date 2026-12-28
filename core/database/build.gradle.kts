@@ -39,9 +39,8 @@ plugins {
     id("mshdabiola.kotlin.multiplatform.library")
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
-    alias(libs.plugins.kotlin.serialization)
 }
-room {
+room3 {
     schemaDirectory("$projectDir/schemas")
 }
 dependencies {
@@ -54,28 +53,21 @@ kotlin {
     android {
         namespace = "com.mshdabiola.database"
     }
-    applyDefaultHierarchyTemplate {
-        common {
-            group("nonJs") {
-                withJvm()
-                // Preferred on newer AGP/KGP withAndroid() extension; if unresolved, use the workaround below:
-                withCompilations { compilation ->
-                    compilation is KotlinJvmCompilation ||
-                        compilation.target is KotlinMultiplatformAndroidLibraryTarget
-                }
-            }
-        }
-    }
+
     sourceSets {
         all {
             languageSettings.optIn("kotlin.experimental.ExperimentalObjCName")
         }
-
+        androidMain.dependencies {
+            implementation(libs.sqlite.bundled)
+        }
         commonMain.dependencies {
             implementation(libs.room.runtime)
         }
         wasmJsMain.dependencies {
             implementation(libs.sqlite.web)
+            implementation(npm("@sqlite.org/sqlite-wasm", "3.55.0-build1"))
+            implementation(npm("sqlite-wasm-worker", project.file("sqlite-wasm-worker")))
         }
         jvmMain.dependencies {
            implementation(libs.sqlite.bundled)
