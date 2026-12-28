@@ -49,10 +49,8 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            // DataStore library
-            implementation("androidx.datastore:datastore-core:1.3.0")
-            // The Preferences DataStore library
-            implementation("androidx.datastore:datastore-preferences-core:1.3.0")
+            implementation(libs.androidx.datastore.core)
+            implementation(libs.androidx.datastore.preferences.core)
         }
         wasmJsMain.dependencies {
             implementation(libs.androidx.datastore.core.okio)
