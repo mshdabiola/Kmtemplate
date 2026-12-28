@@ -46,7 +46,7 @@ import org.jetbrains.compose.resources.stringArrayResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun SettingDetailScreen(
+fun SettingDetailScreen(
     modifier: Modifier = Modifier,
     onBack: (() -> Unit)?,
     settingNav: SettingNav,
