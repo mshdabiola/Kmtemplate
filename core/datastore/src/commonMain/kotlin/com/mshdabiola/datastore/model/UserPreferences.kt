@@ -15,7 +15,6 @@
  */
 package com.mshdabiola.datastore.model
 
-import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import com.mshdabiola.datastore.PrefKeys
 
