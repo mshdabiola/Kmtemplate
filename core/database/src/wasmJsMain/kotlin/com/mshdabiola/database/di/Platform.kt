@@ -15,13 +15,35 @@
  */
 package com.mshdabiola.database.di
 
-import com.mshdabiola.RealNoteDataSource
+import androidx.room3.Room
+import androidx.room3.RoomDatabase
+import androidx.sqlite.driver.web.WebWorkerSQLiteDriver
+import com.mshdabiola.database.KmtDatabase
 import com.mshdabiola.database.dao.NoteDao
-import org.koin.core.module.dsl.singleOf
+import com.mshdabiola.database.util.Constant.DATABASE_NAME
+import kotlinx.coroutines.Dispatchers
+import org.koin.core.module.Module
 import org.koin.dsl.bind
 import org.koin.dsl.module
+import org.w3c.dom.Worker
+
+actual val databaseModule: Module
+    get() =
+        module {
+            single {
+                getDatabaseBuilder().build()
+            }
+            includes(daoModules)
+        }
 
 val daoModules =
     module {
-        singleOf(::RealNoteDataSource) bind NoteDao::class
+        single {
+            get<KmtDatabase>().getNoteDao()
+        } bind NoteDao::class
     }
+
+fun getDatabaseBuilder(): RoomDatabase.Builder<KmtDatabase> =
+    Room.databaseBuilder<KmtDatabase>(DATABASE_NAME)
+        .setDriver(WebWorkerSQLiteDriver(Worker("sqlite-worker.js")))
+        .setQueryCoroutineContext(Dispatchers.Default)

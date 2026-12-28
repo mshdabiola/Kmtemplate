@@ -37,27 +37,17 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinJvmCompilation
 
 plugins {
     id("mshdabiola.kotlin.multiplatform.library")
-//    id("mshdabiola.android.room")
     alias(libs.plugins.ksp)
     alias(libs.plugins.room)
     alias(libs.plugins.kotlin.serialization)
-
-
-
-
 }
 room {
     schemaDirectory("$projectDir/schemas")
 }
 dependencies {
-    //add("implementation", libs.findLibrary("room.runtime").get())
-    //add("implementation", libs.findLibrary("room.ktx").get())
-    //add("implementation", libs.findLibrary("room.paging").get())
-    //add("ksp", libs.findLibrary("room.compiler").get())
-     add("kspAndroid", libs.room.compiler)
+    add("kspAndroid", libs.room.compiler)
     add("kspJvm", libs.room.compiler)
-
-
+    add("kspWasmJs", libs.room.compiler)
 }
 kotlin {
 
@@ -81,18 +71,11 @@ kotlin {
             languageSettings.optIn("kotlin.experimental.ExperimentalObjCName")
         }
 
-        wasmJsMain.dependencies{
-            implementation(libs.kstore.storage)
-            implementation(libs.kstore)
-//            implementation(libs.kotlinx.browser)
-            implementation(libs.kotlinx.serialization.json)
-
-
+        commonMain.dependencies {
+            implementation(libs.room.runtime)
         }
-        val nonJsMain by getting {
-            dependencies {
-                implementation(libs.room.runtime)
-            }
+        wasmJsMain.dependencies {
+            implementation(libs.sqlite.web)
         }
         jvmMain.dependencies {
            implementation(libs.sqlite.bundled)

@@ -17,7 +17,7 @@ package com.mshdabiola.data.di
 
 import com.mshdabiola.data.repository.NoteRepository
 import com.mshdabiola.data.repository.RealModelRepository
-import com.mshdabiola.database.di.daoModules
+import com.mshdabiola.database.di.databaseModule
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import org.koin.core.module.Module
@@ -28,7 +28,7 @@ import org.koin.dsl.module
 actual val dataModule: Module
     get() =
         module {
-            includes(commonModule, daoModules)
+            includes(commonModule, databaseModule)
             single { Dispatchers.Default } bind CoroutineDispatcher::class
             singleOf(::RealModelRepository) bind NoteRepository::class
         }
