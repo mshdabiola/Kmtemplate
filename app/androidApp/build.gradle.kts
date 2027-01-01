@@ -58,6 +58,11 @@ dependencies {
     implementation(libs.acra.mail)
 
     implementation(projects.app.shared)
+    implementation(projects.core.designsystem)
+    implementation(projects.core.ui)
+    implementation(projects.feature.main)
+    implementation(projects.feature.detail)
+    implementation(projects.feature.setting)
 
     implementation(libs.androidx.activity.compose)
 
@@ -136,19 +141,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     testOptions {
-        unitTests {
-            isIncludeAndroidResources = true
-        }
         screenshotTests.create("screenshotTest") {
             engineVersion = libs.versions.screenshot.get()
             targetVariants.add("fossReliantDebug")
 
             dependencies {
-                implementation(projects.core.designsystem)
-                implementation(projects.core.ui)
-                implementation(projects.feature.main)
-                implementation(projects.feature.detail)
-                implementation(projects.feature.setting)
 
                 implementation(libs.androidx.compose.ui.tooling)
                 implementation(libs.screenshot.validation.api)

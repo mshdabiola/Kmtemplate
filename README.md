@@ -316,8 +316,8 @@ Compose Screenshot Testing helps prevent visual regressions by comparing the cur
 
 Automated screenshot tests are powered by Compose Preview Screenshot Testing with AGP test suites. Key Gradle tasks include:
 
-  * `testScreenshotTestDefaultFossReliantDebugTestSuite`: Run all screenshot tests, compare against baseline images, and generate an HTML diff report at `app/androidApp/build/reports/tests/testScreenshotTestDefaultFossReliantDebugTestSuite/index.html`.
-  * `updateScreenshotTestDefaultFossReliantDebugTestSuite`: Update baseline reference images in `app/androidApp/src/screenshotTestDefaultFossReliantDebug/reference/` after intentional UI changes.
+  * `testFossReliantDebugScreenshotTestDefaultTestSuite`: Run all screenshot tests, compare against baseline images, and generate an HTML diff report at `app/androidApp/build/reports/tests/testScreenshotTestDefaultFossReliantDebugTestSuite/index.html`.
+  * `updateFossReliantDebugScreenshotTestDefaultTestSuite`: Update baseline reference images in `app/androidApp/src/screenshotTestDefaultFossReliantDebug/reference/` after intentional UI changes.
 
 These tools ensure your UI remains visually consistent and any unintended changes are caught early.
 
