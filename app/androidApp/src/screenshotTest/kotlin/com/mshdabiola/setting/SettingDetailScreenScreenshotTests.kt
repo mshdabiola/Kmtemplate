@@ -23,6 +23,7 @@ import com.android.tools.screenshot.PreviewTest
 import com.mshdabiola.designsystem.DevicePreviews
 import com.mshdabiola.designsystem.theme.KmtTheme
 import com.mshdabiola.model.DarkThemeConfig
+import com.mshdabiola.model.UserSettings
 
 // Note: SettingDetailScreenScreenshotTests was originally testing AppearanceScreen.
 // We are now repurposing it to test SettingDetailScreen itself.
@@ -33,8 +34,10 @@ class SettingDetailScreenScreenshotTests {
     private val onDarkModeChange: (DarkThemeConfig) -> Unit = {}
 
     private val defaultSettingState = SettingState(
-        contrast = 1, // Standard Contrast
-        darkThemeConfig = DarkThemeConfig.FOLLOW_SYSTEM,
+        userSettings = UserSettings(
+            contrast = 1, // Standard Contrast
+            darkThemeConfig = DarkThemeConfig.FOLLOW_SYSTEM,
+        ),
     )
 
     // --- Appearance Section ---
@@ -66,8 +69,10 @@ class SettingDetailScreenScreenshotTests {
                     onBack = sampleOnBack,
                     settingNav = SettingNav.Appearance,
                     settingState = SettingState(
-                        contrast = 0, // Low Contrast
-                        darkThemeConfig = DarkThemeConfig.DARK, // Dark mode selected in settings
+                        userSettings = UserSettings(
+                            contrast = 0, // Low Contrast
+                            darkThemeConfig = DarkThemeConfig.DARK, // Dark mode selected in settings
+                        ),
                     ),
                     onContrastChange = onContrastChange,
                     onDarkModeChange = onDarkModeChange,

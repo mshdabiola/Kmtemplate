@@ -23,12 +23,14 @@ import com.android.tools.screenshot.PreviewTest
 import com.mshdabiola.designsystem.DevicePreviews
 import com.mshdabiola.designsystem.theme.KmtTheme
 import com.mshdabiola.model.DarkThemeConfig
+import com.mshdabiola.model.UserSettings
 import com.mshdabiola.setting.detailscreen.AppearanceScreen
 
 class AppearanceScreenScreenshotTests {
 
     private val onContrastChange: (Int) -> Unit = {}
     private val onDarkModeChange: (DarkThemeConfig) -> Unit = {}
+    private val onGradientBackgroundChange: (Boolean) -> Unit = {}
 
     @PreviewTest
     @DevicePreviews
@@ -41,12 +43,13 @@ class AppearanceScreenScreenshotTests {
                 // Surface provides a background
                 AppearanceScreen(
                     modifier = Modifier.fillMaxSize(),
-                    settingsState = SettingState(
+                    userSettings = UserSettings(
                         contrast = 1, // Standard Contrast
                         darkThemeConfig = DarkThemeConfig.FOLLOW_SYSTEM,
                     ),
                     onContrastChange = onContrastChange,
                     onDarkModeChange = onDarkModeChange,
+                    onGradientBackgroundChange = onGradientBackgroundChange,
                 )
             }
         }
@@ -61,12 +64,13 @@ class AppearanceScreenScreenshotTests {
             Surface(modifier = Modifier.fillMaxSize()) {
                 AppearanceScreen(
                     modifier = Modifier.fillMaxSize(),
-                    settingsState = SettingState(
+                    userSettings = UserSettings(
                         contrast = 1, // Standard Contrast
                         darkThemeConfig = DarkThemeConfig.FOLLOW_SYSTEM,
                     ),
                     onContrastChange = onContrastChange,
                     onDarkModeChange = onDarkModeChange,
+                    onGradientBackgroundChange = onGradientBackgroundChange,
                 )
             }
         }
@@ -80,12 +84,13 @@ class AppearanceScreenScreenshotTests {
             Surface(modifier = Modifier.fillMaxSize()) {
                 AppearanceScreen(
                     modifier = Modifier.fillMaxSize(),
-                    settingsState = SettingState(
+                    userSettings = UserSettings(
                         contrast = 0, // Low Contrast
                         darkThemeConfig = DarkThemeConfig.LIGHT, // Light mode selected
                     ),
                     onContrastChange = onContrastChange,
                     onDarkModeChange = onDarkModeChange,
+                    onGradientBackgroundChange = onGradientBackgroundChange,
                 )
             }
         }
@@ -99,12 +104,13 @@ class AppearanceScreenScreenshotTests {
             Surface(modifier = Modifier.fillMaxSize()) {
                 AppearanceScreen(
                     modifier = Modifier.fillMaxSize(),
-                    settingsState = SettingState(
+                    userSettings = UserSettings(
                         contrast = 2, // High Contrast
                         darkThemeConfig = DarkThemeConfig.DARK, // Dark mode selected
                     ),
                     onContrastChange = onContrastChange,
                     onDarkModeChange = onDarkModeChange,
+                    onGradientBackgroundChange = onGradientBackgroundChange,
                 )
             }
         }
@@ -121,12 +127,13 @@ class AppearanceScreenScreenshotTests {
             Surface(modifier = Modifier.fillMaxSize()) {
                 AppearanceScreen(
                     modifier = Modifier.fillMaxSize(),
-                    settingsState = SettingState(
+                    userSettings = UserSettings(
                         contrast = 0, // Low contrast selected
                         darkThemeConfig = DarkThemeConfig.FOLLOW_SYSTEM,
                     ),
                     onContrastChange = onContrastChange,
                     onDarkModeChange = onDarkModeChange,
+                    onGradientBackgroundChange = onGradientBackgroundChange,
                 )
             }
         }
@@ -140,12 +147,13 @@ class AppearanceScreenScreenshotTests {
             Surface(modifier = Modifier.fillMaxSize()) {
                 AppearanceScreen(
                     modifier = Modifier.fillMaxSize(),
-                    settingsState = SettingState(
+                    userSettings = UserSettings(
                         contrast = 2, // High contrast selected
                         darkThemeConfig = DarkThemeConfig.FOLLOW_SYSTEM,
                     ),
                     onContrastChange = onContrastChange,
                     onDarkModeChange = onDarkModeChange,
+                    onGradientBackgroundChange = onGradientBackgroundChange,
                 )
             }
         }

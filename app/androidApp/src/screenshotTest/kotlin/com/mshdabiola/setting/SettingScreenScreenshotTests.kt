@@ -23,6 +23,7 @@ import com.android.tools.screenshot.PreviewTest
 import com.mshdabiola.designsystem.DevicePreviews
 import com.mshdabiola.designsystem.theme.KmtTheme
 import com.mshdabiola.model.DarkThemeConfig
+import com.mshdabiola.model.UserSettings
 import com.mshdabiola.ui.SharedTransitionContainer // Import SharedTransitionContainer
 
 class SettingScreenScreenshotTests {
@@ -32,8 +33,10 @@ class SettingScreenScreenshotTests {
     private val onDarkModeChange: (DarkThemeConfig) -> Unit = {}
 
     private val defaultSettingState = SettingState(
-        contrast = 1, // Standard Contrast
-        darkThemeConfig = DarkThemeConfig.FOLLOW_SYSTEM,
+        userSettings = UserSettings(
+            contrast = 1, // Standard Contrast
+            darkThemeConfig = DarkThemeConfig.FOLLOW_SYSTEM,
+        ),
     )
 
     // Test initial state (List Pane visible) with drawer
@@ -129,8 +132,10 @@ class SettingScreenScreenshotTests {
                         modifier = Modifier.fillMaxSize(),
                         onDrawer = sampleOnDrawer,
                         settingState = SettingState(
-                            contrast = 0, // Low Contrast
-                            darkThemeConfig = DarkThemeConfig.DARK,
+                            userSettings = UserSettings(
+                                contrast = 0, // Low Contrast
+                                darkThemeConfig = DarkThemeConfig.DARK,
+                            ),
                         ),
                         onContrastChange = onContrastChange,
                         onDarkModeChange = onDarkModeChange,

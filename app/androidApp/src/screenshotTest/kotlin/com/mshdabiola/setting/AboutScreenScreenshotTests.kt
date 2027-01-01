@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import com.android.tools.screenshot.PreviewTest
 import com.mshdabiola.designsystem.DevicePreviews
 import com.mshdabiola.designsystem.theme.KmtTheme
+import com.mshdabiola.model.Platform
 import com.mshdabiola.setting.detailscreen.AboutScreen // Import the correct AboutScreen
 
 class AboutScreenScreenshotTests {
@@ -41,6 +42,7 @@ class AboutScreenScreenshotTests {
                 // Surface provides a background
                 AboutScreen(
                     modifier = Modifier.fillMaxSize(),
+                    platform = Platform.Web,
                     // openEmail, openPrivacyPolicy, openTermsAndConditions
                     // are not passed as parameters to AboutScreen directly in your implementation,
                     // they are created within the Composable. For screenshot tests, this is fine
@@ -59,6 +61,7 @@ class AboutScreenScreenshotTests {
             Surface(modifier = Modifier.fillMaxSize()) {
                 AboutScreen(
                     modifier = Modifier.fillMaxSize(),
+                    platform = Platform.Web,
                 )
             }
         }
