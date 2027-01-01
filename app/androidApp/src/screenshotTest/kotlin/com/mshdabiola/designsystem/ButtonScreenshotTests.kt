@@ -15,8 +15,6 @@
  */
 package com.mshdabiola.designsystem
 
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.android.tools.screenshot.PreviewTest
@@ -31,7 +29,7 @@ class ButtonScreenshotTests {
     @Composable
     fun Button() {
         KmtTheme {
-            KmtButton(onClick = {}, text = { Text(" Button") })
+            KmtButton(onClick = {}, label = "Button")
         }
     }
 
@@ -42,8 +40,8 @@ class ButtonScreenshotTests {
         KmtTheme {
             KmtButton(
                 onClick = {},
-                text = { Text("Icon Button") },
-                leadingIcon = { Icon(imageVector = KmtIcons.Add, contentDescription = null) },
+                label = "Icon Button",
+                icon = KmtIcons.Add,
             )
         }
     }
