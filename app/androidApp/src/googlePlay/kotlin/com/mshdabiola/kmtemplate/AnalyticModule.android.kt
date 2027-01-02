@@ -13,13 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.mshdabiola.analytics.di
+package com.mshdabiola.kmtemplate
 
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.analytics
 import com.mshdabiola.model.AnalyticsEvent
 import com.mshdabiola.model.AnalyticsHelper
-import org.koin.core.module.Module
 import org.koin.dsl.bind
 import org.koin.dsl.module
 
