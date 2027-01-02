@@ -90,7 +90,7 @@ jobs:
       - name: Run all local screenshot tests
         id: screenshotsverify
         continue-on-error: true
-        run: ./gradlew validateFossReliantDebugScreenshotTest
+        run: ./gradlew testFossReliantDebugScreenshotTestDefaultTestSuite
 
       - name: Prevent pushing new screenshots if this is a fork
         id: checkfork_screenshots
@@ -104,7 +104,7 @@ jobs:
         id: screenshotsrecord
         if: steps.screenshotsverify.outcome == 'failure' && github.event_name == 'pull_request'
         run: |
-          ./gradlew updateFossReliantDebugScreenshotTest
+          ./gradlew updateFossReliantDebugScreenshotTestDefaultTestSuite
 
       - name: Generate coverage reports for Jvm
         run: ./gradlew koverHtmlReportJvm koverXmlReportJvm

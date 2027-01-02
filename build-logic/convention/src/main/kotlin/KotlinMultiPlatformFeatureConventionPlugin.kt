@@ -13,10 +13,12 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import com.mshdabiola.app.libs
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.kotlin.dsl.configure
+import org.gradle.kotlin.dsl.getByType
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 class KotlinMultiPlatformFeatureConventionPlugin : Plugin<Project> {
@@ -29,6 +31,10 @@ class KotlinMultiPlatformFeatureConventionPlugin : Plugin<Project> {
             }
 
             extensions.configure<KotlinMultiplatformExtension> {
+                extensions.getByType<KotlinMultiplatformAndroidLibraryTarget>().androidResources {
+                    enable = true
+                }
+
                 with(sourceSets) {
                     commonMain.dependencies {
                         implementation(project(":core:data"))

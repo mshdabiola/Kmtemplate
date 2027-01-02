@@ -57,7 +57,7 @@ material3Version = "1.13.0"
 materialIconsExtended = "1.7.3" # JetBrains compose material-icons-extended lags main CMP releases; verify module coordinates
 room = "3.1.0-rc01"
 runtime = "1.13.0"
-screenshot = "0.0.1-alpha16"
+screenshot = "0.0.1-alpha18"
 slf4jSimple = "2.0.20"
 spotless = "8.12.0"
 sqlite = "2.7.1"
@@ -169,7 +169,6 @@ material3-v1100alpha05 = { module = "org.jetbrains.compose.material3:material3",
 room-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "room" }
 room-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "room" }
 runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "runtime" }
-screenShot-gradlePlugin = { module = "com.android.compose.screenshot:screenshot-test-gradle-plugin", version.ref = "screenshot" }
 screenshot-validation-api = { group = "com.android.tools.screenshot", name = "screenshot-validation-api", version.ref = "screenshot" }
 slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4jSimple" }
 spotless-gradlePlugin = { group = "com.diffplug.spotless", name = "spotless-plugin-gradle", version.ref = "spotless" }
@@ -206,5 +205,4 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
 powerAssert = { id = "org.jetbrains.kotlin.plugin.power-assert", version.ref = "kotlin" }
 room = { id = "androidx.room3", version.ref = "room" }
-screenshot = { id = "com.android.compose.screenshot", version.ref = "screenshot" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

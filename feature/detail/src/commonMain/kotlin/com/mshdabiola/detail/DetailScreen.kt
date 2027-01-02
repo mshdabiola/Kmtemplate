@@ -47,7 +47,7 @@ import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalSharedTransitionApi::class)
 @Composable
-internal fun DetailScreen(
+fun DetailScreen(
     modifier: Modifier = Modifier,
     state: DetailState,
     detail: Detail = Detail(id = -1L),

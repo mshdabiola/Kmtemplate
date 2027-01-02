@@ -21,7 +21,6 @@ plugins {
     id("mshdabiola.android.application.flavor")
     alias(libs.plugins.jetbrainsCompose)
     alias(libs.plugins.baselineprofile)
-    alias(libs.plugins.screenshot)
 }
 
 
@@ -58,10 +57,12 @@ dependencies {
 
     implementation(libs.acra.mail)
 
-    screenshotTestImplementation(libs.screenshot.validation.api)
-    screenshotTestImplementation(libs.androidx.compose.ui.tooling)
-
     implementation(projects.app.shared)
+    implementation(projects.core.designsystem)
+    implementation(projects.core.ui)
+    implementation(projects.feature.main)
+    implementation(projects.feature.detail)
+    implementation(projects.feature.setting)
 
     implementation(libs.androidx.activity.compose)
 
@@ -76,7 +77,6 @@ android {
             minorApiLevel = 1
         }
     }
-    experimentalProperties["android.experimental.enableScreenshotTest"] = true
 
 
     defaultConfig {
@@ -141,8 +141,15 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
     testOptions {
-        unitTests {
-            isIncludeAndroidResources = true
+        screenshotTests.create("screenshotTest") {
+            engineVersion = libs.versions.screenshot.get()
+            targetVariants.add("fossReliantDebug")
+
+            dependencies {
+
+                implementation(libs.androidx.compose.ui.tooling)
+                implementation(libs.screenshot.validation.api)
+            }
         }
     }
 

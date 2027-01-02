@@ -63,7 +63,7 @@ enum class SettingNav(val segment: Int, val index: Int) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun SettingListScreen(
+fun SettingListScreen(
     modifier: Modifier = Modifier,
     settingsMap: Map<Int, List<SettingNav>>,
     onDrawer: (() -> Unit)?,

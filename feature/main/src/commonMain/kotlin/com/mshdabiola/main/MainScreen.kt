@@ -65,7 +65,7 @@ import org.jetbrains.compose.resources.stringResource
     ExperimentalMaterial3Api::class,
 )
 @Composable
-internal fun MainScreen(
+fun MainScreen(
     modifier: Modifier = Modifier,
     mainState: MainState,
     navigateToDetail: (Long) -> Unit = {},
