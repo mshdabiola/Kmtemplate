@@ -17,8 +17,8 @@ package com.mshdabiola.analytics.di
 
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.analytics
-import com.mshdabiola.analytics.AnalyticsEvent
-import com.mshdabiola.analytics.AnalyticsHelper
+import com.mshdabiola.model.AnalyticsEvent
+import com.mshdabiola.model.AnalyticsHelper
 import org.koin.core.module.Module
 import org.koin.dsl.bind
 import org.koin.dsl.module
